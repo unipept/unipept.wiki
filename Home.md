@@ -4,6 +4,7 @@ Welcome to the Unipept wiki! This wiki serves as a source of information not pre
 * [Building the Unipept Database with Docker](../Building-the-Unipept-Database-with-Docker)
 * [Developing the Unipept Web Components](../Developing-the-Unipept-Web-Components)
 * [Using VS Code and devcontainers](../Using-VS-Code-and-devcontainers)
+* [Manually installing the Unipept database](../Manually-installing-the-Unipept-database)
 
 # Software
 
