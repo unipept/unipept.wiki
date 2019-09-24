@@ -5,7 +5,7 @@ Welcome to the Unipept wiki! This wiki serves as a source of information not pre
 * [Developing the Unipept Web Components](Developing-the-Unipept-Web-Components)
 * [Using VS Code and devcontainers](Using-VS-Code-and-devcontainers)
 * [Manually installing the Unipept database](Manually-installing-the-Unipept-database)
-* Manually installing the Unipept web application
+* [Manually installing the Unipept web application](Manually-installing-the-Unipept-application)
 
 # Software
 
