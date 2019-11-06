@@ -12,3 +12,4 @@ Welcome to the Unipept wiki! This wiki serves as a source of information not pre
 # Hardware
 
 # Misc
+* [Unipept Web Components wiki](https://github.com/unipept/unipept-web-components/wiki)
