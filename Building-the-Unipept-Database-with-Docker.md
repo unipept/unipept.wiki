@@ -3,7 +3,7 @@ Docker containers for both the Unipept application and the Unipept web services 
 _Note that only the SwissProt-database will be built by using this container._
 
 # Starting the Unipept database container
-All Docker-containers provided by Unipept live in the `.devcontainer` folder in the Unipept repository root. If you decide to start the database container and *don't* want an application container to be started with it, you should use the `docker-compose.yml`- ile in the `.devcontainer/unipept-db` folder. Navigate to this folder and simply type `docker-compose up`, all necessary files will be downloaded and executed automatically.
+All Docker-containers provided by Unipept live in the `.devcontainer` folder in the Unipept repository root. If you decide to start the database container and *don't* want an application container to be started with it, you should use the `docker-compose.yml`- file in the `.devcontainer/unipept-db` folder. Navigate to this folder and simply type `docker-compose up`, all necessary files will be downloaded and executed automatically.
 
 # Avoid rebuilding the container on multiple machines
 The database container mounts the `.devcontainer/unipept-db/tables` folder as a volume at startup. If all necessary `*.tsv.gz` files for the database to be built are present, these will not be redownloaded and reanalyzed. This way, you can build these files on one machine and copy them over to other machines. This also means that if, for some reason, you delete the database container and these files are still present, you don't need to reanalyze the chosen UniProt-flavour.
