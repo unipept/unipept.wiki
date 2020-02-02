@@ -12,7 +12,8 @@ Welcome to the Unipept wiki! This wiki serves as a source of information not pre
 # Hardware
 
 # Unipept internals
-* [In-depth Unipept analysis](In-depth-Unipept-Analysis)
+* [In-depth Unipept Peptide Analysis](In-depth-Unipept-Peptide-Analysis)
+* [pept2data](pept2data)
 
 # Misc
 * [Unipept Web Components wiki](https://github.com/unipept/unipept-web-components/wiki)
