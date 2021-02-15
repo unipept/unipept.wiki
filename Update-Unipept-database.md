@@ -10,9 +10,11 @@ This document describes the workflow that's required to completely update the Un
 
 5. Run `mysql -uusername -ppassword < structure_no_index.sql` to remove the old backup database (`unipept2`) and to create a new MySQL database with the required format. Note that custom indices for the most requested items are not currently enabled to help speed up the import process. Make sure that you no longer need this backup database at this point!
 
-6. After the previous script ran succesfully, we now need to build the indices on the newest Unipept table (these speed up the analysis process of samples quite a bit!).
+6. Start with loading all the previously generated data files into the database and run the following command `./load.sh "/media/datapept/2020-12-02"`. The only argument that's required for this script is the current folder that contains data files that should be imported into the database.
 
-7. Manually perform some sanity checks to make sure that the newly constructed database contains the correct information and swap the databases to upgrade the server's data backend: `mysql -uusername -ppassword < swap_databases.sql`.
+7. After the previous script ran succesfully, we now need to build the indices on the newest Unipept table (these speed up the analysis process of samples quite a bit!) by running `./index.sh`.
+
+8. Manually perform some sanity checks to make sure that the newly constructed database contains the correct information and swap the databases to upgrade the server's data backend: `mysql -uusername -ppassword < swap_databases.sql`.
 
 An automatic script, `swap_databases.sql`, performs the switch to the most recent database version automatically, keeping a backup of the current database version (we can very easily switch back to the previous version if something goes wrong). This script performs the following steps:
 
