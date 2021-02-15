@@ -26,3 +26,5 @@ The database has now been updated to the latest version and can easily be rolled
 
 
 **Note: if you execute this command again `mysql -uusername -ppassword < swap_databases.sql`, a rollback will be performed and the previous version of the database will be restored.**
+
+9. Finally, when the new database is live, we need to navigate to the root of the `make-database` repository and run one last script: `./loadProteomes.sh`. This script updates the proteomes cache which speeds up the peptidome analysis.
