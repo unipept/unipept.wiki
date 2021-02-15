@@ -4,16 +4,23 @@ This document describes the workflow that's required to completely update the Un
 
 2. The resulting data files are mounted in the `/media/datapept` folder on the Unipept servers (Rick, Morty and Mycroft). Check this directory and make sure that the expected files are present in the folder of the corresponding UniProt version (denoted by date of release).
 
-3. Open a SSH-connection to rick and navigate to the folder `~/make-database/database`.
+3. Open a SSH-connection to rick and navigate to the folder `~/make-database/database/upgrade` (**make sure your current working directory is the `upgrade` directory!**).
 
 4. Run `mysql -uusername -ppassword` (replace `username` and `password` with the correct values) and make sure that there are at least two different databases: `unipept` and `unipept2`. `unipept` is the current version of the database that's being served by the server. `unipept2` is another database that's used to import the latest UniProt data. By importing the newest data in a separate database, we can ensure a very limited downtime of the server. 
 
-5. Run `mysql -uusername -ppassword < structure_no_index.sql` to import the latest 
+5. Run `mysql -uusername -ppassword < structure_no_index.sql` to remove the old backup database (`unipept2`) and to create a new MySQL database with the required format. Note that custom indices for the most requested items are not currently enabled to help speed up the import process. Make sure that you no longer need this backup database at this point!
 
-An automatic script, `swap_databases.sql` performs the switch to the most recent database version automatically, keeping a backup of the current database version (we can very easily switch back to the previous version if something goes wrong). This script performs the following steps:
+6. After the previous script ran succesfully, we now need to build the indices on the newest Unipept table (these speed up the analysis process of samples quite a bit!).
+
+7. Manually perform some sanity checks to make sure that the newly constructed database contains the correct information and swap the databases to upgrade the server's data backend: `mysql -uusername -ppassword < swap_databases.sql`.
+
+An automatic script, `swap_databases.sql`, performs the switch to the most recent database version automatically, keeping a backup of the current database version (we can very easily switch back to the previous version if something goes wrong). This script performs the following steps:
 
     * Rename database `unipept` (containing data from the previous UniProt release) to `unipept_3`
     * Rename database `unipept_2` (containing data from the newest UniProt release) to `unipept`.
     * Rename database `unipept_3` to `unipept_2`.
 
 The database has now been updated to the latest version and can easily be rolled back in case something seems to be wrong.
+
+
+**Note: if you execute this command again `mysql -uusername -ppassword < swap_databases.sql`, a rollback will be performed and the previous version of the database will be restored.**
