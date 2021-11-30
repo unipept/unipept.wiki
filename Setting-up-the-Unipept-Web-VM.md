@@ -33,3 +33,6 @@ Apache needs to know that Passenger is installed and needs to be configured in o
 The Unipept web application requires some sample data to be present in a MySQL database. Since all of the different processing endpoints are also part of the deployed web application, this database requires all the tables from the complete web application to be present. Follow [these steps](https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-20-04) to properly set up the MySQL-server. Make sure to set up a `unipept` user for MySQL.
 
 Download the [database setup](https://github.com/unipept/make-database/blob/master/database/misc/structure_no_index.sql) file from our GitHub-repository and run `sudo mysql < structure_no_index.sql` to initialise the empty database. Now, we also need to insert the sample data into the database. Download [this file](https://github.com/unipept/make-database/blob/master/database/misc/sample_data.sql) and run `sudo mysql unipept < sample_data.sql`.
+
+## Securing the connection with Let's Encrypt
+Simply follow [this great guide](https://www.digitalocean.com/community/tutorials/how-to-secure-apache-with-let-s-encrypt-on-ubuntu-20-04) by DigitalOcean and install Certbot to automatically obtain a proper Let's Encrypt certificate.
