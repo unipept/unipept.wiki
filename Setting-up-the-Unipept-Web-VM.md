@@ -1,4 +1,4 @@
-This guide describes how we set up a new virtual machine for the Unipept web application. This VM requires a specific set of tools that need to be installed in order to function. We will go over all of these tools in this guide and describe how each of them can easily be installed.
+This guide describes how we set up a new virtual machine for the Unipept web application. This VM requires a specific set of tools that need to be installed in order to function. We will go over all of these tools in this guide and describe how each of them can easily be installed. Note that this VM is only responsible for handling the web application and none of the actual API requests to one of Unipept's services. No actual hard work is thus performed by this VM, the real work is handled by the API-servers.
 
 ## Specs for the web VM
 * CPU: 2 cores
@@ -28,3 +28,8 @@ Our VM also requires an application server that knows how to execute and run Rub
 
 ## Configuration of Passenger and Apache2
 Apache needs to know that Passenger is installed and needs to be configured in order to properly work. Follow the steps [here](https://www.phusionpassenger.com/library/config/apache/intro.html).
+
+## MySQL
+The Unipept web application requires some sample data to be present in a MySQL database. Since all of the different processing endpoints are also part of the deployed web application, this database requires all the tables from the complete web application to be present. Follow [these steps](https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-20-04) to properly set up the MySQL-server. Make sure to set up a `unipept` user for MySQL.
+
+Download the [database setup](https://github.com/unipept/make-database/blob/master/database/misc/structure_no_index.sql) file from our GitHub-repository and run `sudo mysql < structure_no_index.sql` to initialise the empty database. Now, we also need to insert the sample data into the database. Download [this file](https://github.com/unipept/make-database/blob/master/database/misc/sample_data.sql) and run `sudo mysql unipept < sample_data.sql`.
