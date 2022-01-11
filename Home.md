@@ -46,7 +46,55 @@ A lot of different machines are required in order to power the Unipept platform 
 * **RAM:** 320GiB
 * **Storage:** 8 x 900GiB 10K SAS HDD
 * **OS:** Debian
+* **Description:** Moriarty is our second physical machine that's a little bit less powerful than Meeseeks (it's also a bit older). It currently hosts two VM's.
 
+### Mycroft
+* **Hostname:** mycroft.ugent.be
+* **Type:** VM, managed by moriarty.ugent.be
+* **CPU:** 1 x Intel Xeon E5 - 2650 v2 (8 cores / 16 threads, 2.6GHz, 20MiB cache)
+* **RAM:** 100GiB
+* **Storage:** 1TiB HDD
+* **OS:** Debian
+* **Description:** Second VM that handles API requests for Unipept.
+
+### Adler
+* **Hostname:** adler.ugent.be
+* **Type:** VM, managed by moriarty.ugent.be
+* **CPU:** 1 x Intel Xeon E5 - 2650 v2 (8 cores / 16 threads, 2.6GHz, 20MiB cache)
+* **RAM:** 200GiB
+* **Storage:** 1TiB HDD
+* **OS:** Debian
+* **Description:** General purpose VM that can be used for any kind of task.
+
+## Sherlock
+* **Hostname:** sherlock.ugent.be
+* **Type:** Physical machine
+* **CPU:** 1 x Intel Xeon E5 - 2640 (6 cores / 12 threads, 2.6GHz, 15MiB cache)
+* **RAM:** 128GiB
+* **Storage:** 900GiB HDD
+* **OS:** N/A
+* **Description:** Not in use
+
+## VM's managed by DICT
+Some of the virtual machines that are being used by Unipept are hosted by the central UGent infrastructure. 
+
+### UnipeptWeb
+* **Hostname:** unipeptweb.ugent.be
+* **Type:** VM, managed by DICT
+* **CPU:** 2 cores
+* **RAM:** 4GiB
+* **Storage:** 100GiB
+* **OS:** Ubuntu 20.04 LTS
+* **Description:** Hosts the Unipept web application frontend (see: https://unipept.ugent.be)
+
+### UnipeptAPI
+* **Hostname:** unipeptapi.ugent.be
+* **Type:** VM, managed by DICT
+* **CPU:** 2 cores
+* **RAM:** 4GiB
+* **Storage:** 60GiB
+* **OS:** Ubuntu 20.04 LTS
+* **Description:** Load balancer that redirects requests for the Unipept API (https://api.unipept.ugent.be).
 
 # Unipept internals
 * [In-depth Unipept Peptide Analysis](In-depth-Unipept-Peptide-Analysis)
