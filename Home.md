@@ -10,6 +10,43 @@ Welcome to the Unipept wiki! This wiki serves as a source of information not pre
 # Software
 
 # Hardware
+A lot of different machines are required in order to power the Unipept platform and all things that are associated with it. We have a few physical machines and a few virtual machines (either powered by these physical machines, or the infrastructure provided by Ghent University). What follows is a summary of all the different machines that are part of our backend infrastructure.
+
+## Meeseeks
+* **Hostname:** meeseeks.ugent.be
+* **Type:** Physical machine
+* **CPU:** 2 x Intel Xeon E5 - 2643 v4 (6 cores / 12 threads, 3.4GHz, 20MiB cache)
+* **RAM:** 512GiB
+* **Storage:** 8 x 1.2TiB 10K SAS HDD, 2 x 480GiB SSD
+* **OS:** Ubuntu 20.04 LTS (with Xen Hypervisor)
+* **Description:** Meeseeks is a physical machine, located in S10 (self-managed) which hosts some virtual machines.
+
+### Rick
+* **Hostname:** rick.ugent.be
+* **Type:** VM, managed by meeseeks.ugent.be
+* **CPU:** 1 x Intel Xeon E5 - 2643 v4 (6 cores / 12 threads, 3.4GHz, 20MiB cache)
+* **RAM:** 150GiB
+* **Storage:** 2.5TiB HDD
+* **OS:** Ubuntu 20.04 LTS
+* **Description:** Rick is a virtual machine and is one of Unipept's API-servers
+
+### Morty
+* **Hostname:** morty.ugent.be
+* **Type:** VM, managed by meeseeks.ugent.be
+* **CPU:** 1 x Intel Xeon E5 - 2643 v4 (6 cores / 12 threads, 3.4GHz, 20MiB cache)
+* **RAM:** 150GiB
+* **Storage:** 1.5TiB HDD
+* **OS:** Ubuntu 20.04 LTS
+* **Description:** Morty is a virtual machine and is being used as our staging server. It provides a nearly-identical setup to Rick and can be used to thoroughly test new features before deploying them to the public.
+
+## Moriarty
+* **Hostname:** moriarty.ugent.be
+* **Type:** Physical machine
+* **CPU:** 2 x Intel Xeon E5 - 2650 v2 (8 cores / 16 threads, 2.6GHz, 20MiB cache)
+* **RAM:** 320GiB
+* **Storage:** 8 x 900GiB 10K SAS HDD
+* **OS:** Debian
+
 
 # Unipept internals
 * [In-depth Unipept Peptide Analysis](In-depth-Unipept-Peptide-Analysis)
