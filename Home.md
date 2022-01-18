@@ -72,8 +72,8 @@ A lot of different machines are required in order to power the Unipept platform 
 * **CPU:** 1 x Intel Xeon E5 - 2640 (6 cores / 12 threads, 2.6GHz, 15MiB cache)
 * **RAM:** 128GiB
 * **Storage:** 900GiB HDD
-* **OS:** N/A
-* **Description:** Not in use
+* **OS:** Ubuntu 20.04 LTS
+* **Description:** One of the Unipept API machines
 
 ## VM's managed by DICT
 Some of the virtual machines that are being used by Unipept are hosted by the central UGent infrastructure. 
