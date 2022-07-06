@@ -45,7 +45,7 @@ A lot of different machines are required in order to power the Unipept platform 
 * **CPU:** 2 x Intel Xeon E5 - 2650 v2 (8 cores / 16 threads, 2.6GHz, 20MiB cache)
 * **RAM:** 320GiB
 * **Storage:** 8 x 900GiB 10K SAS HDD
-* **OS:** Debian
+* **OS:** Ubuntu 20.04 LTS
 * **Description:** Moriarty is our second physical machine that's a little bit less powerful than Meeseeks (it's also a bit older). It currently hosts two VM's.
 
 ### Mycroft
