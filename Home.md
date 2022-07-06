@@ -93,7 +93,7 @@ Some of the virtual machines that are being used by Unipept are hosted by the ce
 * **CPU:** 2 cores
 * **RAM:** 4GiB
 * **Storage:** 60GiB
-* **OS:** Ubuntu 20.04 LTS
+* **OS:** Ubuntu 22.04 LTS
 * **Description:** Load balancer that redirects requests for the Unipept API (https://api.unipept.ugent.be).
 
 # Unipept internals
