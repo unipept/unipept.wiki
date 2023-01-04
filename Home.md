@@ -19,6 +19,7 @@ A lot of different machines are required in order to power the Unipept platform 
 * **RAM:** 512GiB
 * **Storage:** 8 x 1.2TiB 10K SAS HDD, 2 x 480GiB SSD
 * **OS:** Ubuntu 20.04 LTS (with Xen Hypervisor)
+* **Installed in:** June, 2016
 * **Description:** Meeseeks is a physical machine, located in S10 (self-managed) which hosts some virtual machines.
 
 ### Rick
@@ -46,6 +47,7 @@ A lot of different machines are required in order to power the Unipept platform 
 * **RAM:** 320GiB
 * **Storage:** 8 x 900GiB 10K SAS HDD (3.2TiB directly useable)
 * **OS:** Ubuntu 20.04 LTS
+* **Installed in:** September, 2014
 * **Description:** Moriarty is our second physical machine that directly runs a full instance of the Unipept API server.
 
 ## Sherlock
@@ -55,6 +57,7 @@ A lot of different machines are required in order to power the Unipept platform 
 * **RAM:** 128GiB
 * **Storage:** 900GiB HDD
 * **OS:** Ubuntu 20.04 LTS
+* **Installed in:** June, 2013
 * **Description:** One of the Unipept API machines
 
 ## VM's managed by DICT
