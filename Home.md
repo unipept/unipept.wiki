@@ -39,32 +39,14 @@ A lot of different machines are required in order to power the Unipept platform 
 * **OS:** Ubuntu 20.04 LTS
 * **Description:** Morty is a virtual machine and is being used as our staging server. It provides a nearly-identical setup to Rick and can be used to thoroughly test new features before deploying them to the public.
 
-## Moriarty
-* **Hostname:** moriarty.ugent.be
+## Mycroft (former Moriarty)
+* **Hostname:** mycroft.ugent.be
 * **Type:** Physical machine
 * **CPU:** 2 x Intel Xeon E5 - 2650 v2 (8 cores / 16 threads, 2.6GHz, 20MiB cache)
 * **RAM:** 320GiB
 * **Storage:** 8 x 900GiB 10K SAS HDD
 * **OS:** Ubuntu 20.04 LTS
-* **Description:** Moriarty is our second physical machine that's a little bit less powerful than Meeseeks (it's also a bit older). It currently hosts two VM's.
-
-### Mycroft
-* **Hostname:** mycroft.ugent.be
-* **Type:** VM, managed by moriarty.ugent.be
-* **CPU:** 1 x Intel Xeon E5 - 2650 v2 (8 cores / 16 threads, 2.6GHz, 20MiB cache)
-* **RAM:** 100GiB
-* **Storage:** 1TiB HDD
-* **OS:** Debian
-* **Description:** Second VM that handles API requests for Unipept.
-
-### Adler
-* **Hostname:** adler.ugent.be
-* **Type:** VM, managed by moriarty.ugent.be
-* **CPU:** 1 x Intel Xeon E5 - 2650 v2 (8 cores / 16 threads, 2.6GHz, 20MiB cache)
-* **RAM:** 200GiB
-* **Storage:** 1TiB HDD
-* **OS:** Debian
-* **Description:** General purpose VM that can be used for any kind of task.
+* **Description:** Moriarty is our second physical machine that directly runs a full instance of the Unipept API server.
 
 ## Sherlock
 * **Hostname:** sherlock.ugent.be
