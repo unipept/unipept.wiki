@@ -45,7 +45,7 @@ A lot of different machines are required in order to power the Unipept platform 
 * **Type:** Physical machine
 * **CPU:** 2 x Intel Xeon E5 - 2650 v2 (8 cores / 16 threads, 2.6GHz, 20MiB cache)
 * **RAM:** 320GiB
-* **Storage:** 8 x 900GiB 10K SAS HDD (3.2TiB directly useable)
+* **Storage:** 8 x 900GiB 10K SAS HDD (3.2TiB directly useable), 160GiB SSD
 * **OS:** Ubuntu 20.04 LTS
 * **Installed in:** September, 2014
 * **Description:** Moriarty is our second physical machine that directly runs a full instance of the Unipept API server.
