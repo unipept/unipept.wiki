@@ -6,9 +6,7 @@ Welcome to the Unipept wiki! This wiki serves as a source of information not pre
 * [Deploying the Unipept Web application](Deploying-the-Unipept-Web-application)
 * [Manually installing the Unipept database](Manually-installing-the-Unipept-database)
 
-# Software
-
-# Hardware
+# Infrastructure
 A lot of different machines are required in order to power the Unipept platform and all things that are associated with it. We have a few physical machines and a few virtual machines (either powered by these physical machines, or the infrastructure provided by Ghent University). What follows is a summary of all the different machines that are part of our backend infrastructure.
 
 ## Meeseeks
