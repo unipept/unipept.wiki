@@ -27,8 +27,6 @@ This section provides an overview of all the different server configurations tha
 * [Configuration of the Unipept API Load Balancer](unipept-api-load-balancer-configuration)
 * [Configuration of the Unipept API Servers](unipept-api-server-configuration)
 
-* [Manually installing the Unipept database](Manually-installing-the-Unipept-database)
-
 # Infrastructure
 A lot of different machines are required in order to power the Unipept platform and all things that are associated with it. We have a few physical machines and a few virtual machines (either powered by these physical machines, or the infrastructure provided by Ghent University). What follows is a summary of all the different machines that are part of our backend infrastructure.
 
