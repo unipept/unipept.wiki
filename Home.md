@@ -1,8 +1,33 @@
 Welcome to the Unipept wiki! This wiki serves as a source of information not present in the code base. The software pages contain information about best practices and some style guidelines, the hardware pages are mostly about how to install servers.
 
-# Developing Unipept
+These wiki pages are spread over the different Unipept repositories in such a way that each deals with the responsibilities of the associated repository. An overview with links to all installation and deployment guides, however, is also presented here.
+
+# Deploying Unipept
+## Unipept Database
+* [Deploy the Unipept Database using Docker](deploy-unipept-database-with-docker)
+* [Deploy the Unipept Database manually](deploy-unipept-database-manually)
+
+## Unipept Web Application
+* [Deploy the Unipept Web Application using GitHub Actions](deploy-unipept-web-application-github-actions)
+* [Deploy the Unipept Web Application manually](deploy-unipept-web-application-manually)
+
+## Unipept Web Components
+* [Publish a new version of the Unipept Web Components]()
+
+## Unipept API
+* [Deploy the Unipept API using GitHub Actions]()
+* [Deploy the Unipept API manually]()
+
+## Unipept CLI
+* [Publish a new version of the Unipept CLI]()
+
+# Server configurations
+This section provides an overview of all the different server configurations that are active for the Unipept infrastructure.
+* [Configuration of the Unipept Web Server]()
+* [Configuration of the Unipept API Load Balancer]()
+* [Configuration of the Unipept API Servers]()
+
 * [Building the Unipept Database with Docker](Building-the-Unipept-Database-with-Docker)
-* [Developing the Unipept Web Components](Developing-the-Unipept-Web-Components)
 * [Deploying the Unipept Web application](Deploying-the-Unipept-Web-application)
 * [Manually installing the Unipept database](Manually-installing-the-Unipept-database)
 
@@ -62,7 +87,7 @@ Some of the virtual machines that are being used by Unipept are hosted by the ce
 
 ### UnipeptWeb
 * **Hostname:** unipeptweb.ugent.be
-* **Type:** VM, managed by DICT
+* **Type:** VM, managed by DICT (Ghent University)
 * **CPU:** 2 cores
 * **RAM:** 4GiB
 * **Storage:** 100GiB
@@ -71,7 +96,7 @@ Some of the virtual machines that are being used by Unipept are hosted by the ce
 
 ### UnipeptAPI
 * **Hostname:** unipeptapi.ugent.be
-* **Type:** VM, managed by DICT
+* **Type:** VM, managed by DICT (Ghent University)
 * **CPU:** 2 cores
 * **RAM:** 4GiB
 * **Storage:** 60GiB
