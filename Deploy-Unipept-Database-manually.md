@@ -34,7 +34,7 @@ Make sure that MySQL is properly installed and configured on your machine. For i
 
 This construction process will take a few days to complete. You can leave the screen session by pressing `CTRL+A` followed by `CTRL+D`. To check on the process while it's running, execute `screen -r`.
 
-# Import database files
+# Import Unipept Database files into MySQL
 Now that all of the required database table files have been generated, you need to import these into a new MySQL database by following these steps.
 
 1. First, navigate to the directory in the `unipept-database` repository that contains SQL schema-files for the database: `cd ~/unipept-database/schemas`.
