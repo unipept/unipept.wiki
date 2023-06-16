@@ -27,8 +27,6 @@ This section provides an overview of all the different server configurations tha
 * [Configuration of the Unipept API Load Balancer](unipept-api-load-balancer-configuration)
 * [Configuration of the Unipept API Servers](unipept-api-server-configuration)
 
-* [Building the Unipept Database with Docker](Building-the-Unipept-Database-with-Docker)
-* [Deploying the Unipept Web application](Deploying-the-Unipept-Web-application)
 * [Manually installing the Unipept database](Manually-installing-the-Unipept-database)
 
 # Infrastructure
