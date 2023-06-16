@@ -8,18 +8,18 @@ These wiki pages are spread over the different Unipept repositories in such a wa
 * [Deploy the Unipept Database manually](deploy-unipept-database-manually)
 
 ## Unipept Web Application
-* [Deploy the Unipept Web Application using GitHub Actions](deploy-unipept-web-application-github-actions)
+* [Deploy the Unipept Web Application using GitHub Actions](deploy-unipept-web-application-using-github-actions)
 * [Deploy the Unipept Web Application manually](deploy-unipept-web-application-manually)
 
 ## Unipept Web Components
-* [Publish a new version of the Unipept Web Components]()
+* [Publish a new version of the Unipept Web Components](publish-unipept-web-components)
 
 ## Unipept API
-* [Deploy the Unipept API using GitHub Actions]()
-* [Deploy the Unipept API manually]()
+* [Deploy the Unipept API using GitHub Actions](deploy-unipept-api-using-github-actions)
+* [Deploy the Unipept API manually](deploy-unipept-api-manually)
 
 ## Unipept CLI
-* [Publish a new version of the Unipept CLI]()
+* [Publish a new version of the Unipept CLI](publish-unipept-cli)
 
 # Server configurations
 This section provides an overview of all the different server configurations that are active for the Unipept infrastructure.
