@@ -1,0 +1,1 @@
+This document serves as a guide for how to publish a new version of the `unipept-web-components` package on NPM.
