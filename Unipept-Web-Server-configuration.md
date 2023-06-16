@@ -1,0 +1,1 @@
+This document serves a reference for how to properly install and configure a machine in order to be able to serve the Unipept Web Application.
