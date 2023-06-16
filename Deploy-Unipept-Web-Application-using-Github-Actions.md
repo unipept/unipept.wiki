@@ -1,0 +1,1 @@
+This document serves as a guide that explains how a new version of the Unipept Web Application can be deployed using the automated Github Actions approach.
