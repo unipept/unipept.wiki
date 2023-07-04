@@ -41,8 +41,24 @@ A lot of different machines are required in order to power the Unipept platform 
 * **Description:** Matt is a physcial machine, located in S10 (self-managed) which hosts some virtual machines.
 
 ### Patty
+* **Hostname:** patty.ugent.be
+* **Type:** VM, managed by matt.ugent.be
+* **CPU:** 12 threads
+* **RAM:** 300GiB
+* **Storage:** 4TiB SSD
+* **OS:** Ubuntu 22.04 LTS
+* **Installed in:** June, 2023
+* **Description:** Patty is a VM that runs one of the Unipept API instances.
 
 ### Selma
+* **Hostname:** selma.ugent.be
+* **Type:** VM, managed by matt.ugent.be
+* **CPU:** 12 threads
+* **RAM:** 300GiB
+* **Storage:** 4TiB SSD
+* **OS:** Ubuntu 22.04 LTS
+* **Installed in:** June, 2023
+* **Description:** Selma is a staging VM that can be used to built new versions of the Unipept database and test new versions of the Unipept API.
 
 ## Meeseeks
 * **Hostname:** meeseeks.ugent.be
