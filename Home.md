@@ -30,6 +30,20 @@ This section provides an overview of all the different server configurations tha
 # Infrastructure
 A lot of different machines are required in order to power the Unipept platform and all things that are associated with it. We have a few physical machines and a few virtual machines (either powered by these physical machines, or the infrastructure provided by Ghent University). What follows is a summary of all the different machines that are part of our backend infrastructure.
 
+## Matt
+* **Hostname:** matt.ugent.be
+* **Type:** Physical machine
+* **CPU:** 2 x Intel Xeon 4410Y (12 cores / 24 threads, 2 - 3.9GhZ, 30MiB cache)
+* **RAM:** 768GiB
+* **Storage:** 6 * 16TiB HDD 7.2K SATA (3.5 inch), 4 * 3.84TiB SSD SATA (2.5 inch)
+* **OS:** Debian 12 (with Proxmox)
+* **Installed in:** June, 2023
+* **Description:** Matt is a physcial machine, located in S10 (self-managed) which hosts some virtual machines.
+
+### Patty
+
+### Selma
+
 ## Meeseeks
 * **Hostname:** meeseeks.ugent.be
 * **Type:** Physical machine
