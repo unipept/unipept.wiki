@@ -45,6 +45,7 @@ While loading and inserting all of the Unipept data into the MySQL database, MyS
 
 * First, stop MySQL: `sudo systemctl stop mysql`.
 * Create a new directory that can be used for the temporary files in `/mnt/data`: `sudo mkdir -p /mnt/data/tmp`.
+* Change ownership of this directory to the mysql user: `sudo chown mysql:mysql /mnt/data/tmp`.
 * Allow MySQL to access this directory in AppArmor: `sudo nano -c /etc/apparmor.d/usr.sbin.mysqld` and add these lines such that they are inside of the `/usr/sbin/mysqld {`-block:
 ```
 # Allow custom temp file
