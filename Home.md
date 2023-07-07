@@ -94,7 +94,7 @@ A lot of different machines are required in order to power the Unipept platform 
 * **Storage:** 8 x 900GiB 10K SAS HDD (6.3TiB directly useable), 2 * 160GiB SSD, 5 * 300GiB 10K SAS HDD (1.2TiB directly useable)
 * **OS:** Debian 12 (with Proxmox)
 * **Installed in:** September, 2014
-* **Description:** Mycroft is a physcial machine, located in S10 (self-managed) which hosts some virtual machines.
+* **Description:** Mycroft is a physical machine, located in S10 (self-managed) which hosts some virtual machines.
 
 ### Sherlock
 * **Hostname:** sherlock.ugent.be
