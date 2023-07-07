@@ -63,7 +63,7 @@ tmpdir          = /mnt/data/tmp
 
 Finally, we are going to update some more of the default MySQL server settings such that they are optimal for Unipept's use case:
 
-* Edit the server config file: sudo nano -c /etc/apparmor.d/usr.sbin.mysqld
+* Edit the server config file: `/etc/mysql/mysql.conf.d/mysqld.cnf`
 * Paste these lines in the config file and save:
 ```
 table_open_cache        = 10000
