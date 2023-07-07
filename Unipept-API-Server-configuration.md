@@ -1,5 +1,61 @@
-This document serves as a guide for setting up a Unipept API server from scratch. All the steps and configurations in this guide have been tested on a machine running Ubuntu 22.04.
+This document serves as a guide for setting up a Unipept API server from scratch. All the steps and configurations in this guide have been tested on a machine running Ubuntu 22.04. All of Unipept's API VM's have more-or-less the same disk layout:
+
+* **OS-partition** mounted on `/`: typically a small partition of around 32GiB that keeps track of the OS and some configuration files. This partition can easily be snapshotted for backups since it does not hold the data required for the Unipept API itself.
+* **Data-partition** mounted on `/mnt/data`: a big partition of 4TiB that is meant to keep track of the MySQL-database files themselves.
+
+In order to properly configure the API VMs, you should checkout the information and steps below.
+
+# Format and mount data partition
+First, we have to make sure that the big data partition that can be used by MySQL is formatted and mounted in the appropriate location.
+
+* Run `lsblk` in a terminal to check which disk devices are available and keep track of the name of the disk with 4TiB of storage space. This is typically `/dev/sdb` or something similar.
+* Format this disk with the `ext4` file system: `sudo mkfs -t ext4 /dev/sdb`.
+* Make a new folder that can be used as the mountpoint of the data partition in the next step: `sudo mkdir -p /mnt/data`.
+* Mount this disk by adding a new entry to the `/etc/fstab` file: `sudo nano -c /etc/fstab`. This entry typically looks like this: 
+```
+/dev/sdb /mnt/data ext4 defaults 0 1
+```
+* Remount all disks: `sudo mount -a`.
 
 # Installing MySQL and preparing for the Unipept Database
+**1. Install MySQL Server**
+
+Follow [this guide](https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-22-04) by DigitalOcean on how to install MySQL server on a machine running Ubuntu. Make sure to use the username `root` for the MySQL root user and run through the `mysql_secure_installation` script such that the server is only accessible from the localhost and that anonymous access is disabled.
+
+**2. Move database files to data partition**
+
+Since MySQL will use the small OS-partition to store the database files by default and Unipept requires a lot of storage space, we have to point MySQL to a folder on the big data partition where it should store the database files instead.
+
+* First, stop MySQL to ensure data integrity: `sudo systemctl stop mysql`.
+* Copy the data files that MySQL has already generated so far: `sudo rsync -av /var/lib/mysql /mnt/data`.
+* Rename the old data directory such that the files can be reset in case something goes wrong further down the line: `sudo mv /var/lib/mysql /var/lib/mysql.bak`.
+* Update the MySQL server configuration such that it points to the new data directory location: `sudo nano /etc/mysql/mysql.conf.d/mysqld.cnf
+` and update the property `datadir` to `datadir=/mnt/data/mysql`.
+* Configure AppArmor such that it allows MySQL to access the new directory: `sudo nano /etc/apparmor.d/tunables/alias` and update the following alias rule: 
+```
+alias /var/lib/mysql/ -> /mnt/data/mysql/,
+```
+* Restart apparmor: `sudo systemctl restart apparmor`.
+* Now, we also need to restart MySQL but due to some issues with checks in MySQL's startup script, we have to make some more adjustments. Follow [this step](https://www.digitalocean.com/community/tutorials/how-to-move-a-mysql-data-directory-to-a-new-location-on-ubuntu-20-04#step-4-restarting-mysql) in the DigitalOcean guide on how to overcome this problem.
+* Finally, restart MySQL: `sudo systemctl restart mysql`.
+
+**3. Change MySQL temporary storage directory**
+
+While loading and inserting all of the Unipept data into the MySQL database, MySQL will also produce a lot of temporary files that need enough space. Since, by default, the `/tmp` folder is used that is part of the small OS-partition of the VM, MySQL will crash. During this step, we will create a new temporary directory on the big data partition for MySQL and configure MySQL such that it uses this folder for temporary files:
+
+* First, stop MySQL: `sudo systemctl stop mysql`.
+* Create a new directory that can be used for the temporary files in `/mnt/data`: `sudo mkdir -p /mnt/data/tmp`.
+* Allow MySQL to access this directory in AppArmor: `sudo nano -c /etc/apparmor.d/usr.sbin.mysqld` and add these lines such that they are inside of the `/usr/sbin/mysqld {`-block:
+```
+# Allow custom temp file
+  /mnt/data/tmp r,
+  /mnt/data/tmp/** rw,
+```
+* Restart AppArmor to make sure the changes are in effect: `sudo systemctl restart apparmor`.
+* Now, update MySQL's config file such that it points to the new temp directory: `sudo nano /etc/mysql/mysql.conf.d/mysqld.cnf` and update the following line:
+```
+tmpdir          = /mnt/data/tmp
+```
+* Restart MySQL: `sudo systemctl start mysql`.
 
 # Setting up Passenger and Apache2 for the Unipept API
