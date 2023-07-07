@@ -47,7 +47,6 @@ A lot of different machines are required in order to power the Unipept platform 
 * **RAM:** 300GiB
 * **Storage:** 4TiB SSD
 * **OS:** Ubuntu 22.04 LTS
-* **Installed in:** June, 2023
 * **Description:** Patty is a VM that runs one of the Unipept API instances.
 
 ### Selma
@@ -57,7 +56,6 @@ A lot of different machines are required in order to power the Unipept platform 
 * **RAM:** 300GiB
 * **Storage:** 4TiB SSD
 * **OS:** Ubuntu 22.04 LTS
-* **Installed in:** June, 2023
 * **Description:** Selma is a staging VM that can be used to built new versions of the Unipept database and test new versions of the Unipept API.
 
 ## Meeseeks
@@ -88,15 +86,24 @@ A lot of different machines are required in order to power the Unipept platform 
 * **OS:** Ubuntu 20.04 LTS
 * **Description:** Morty is a virtual machine and is being used as our staging server. It provides a nearly-identical setup to Rick and can be used to thoroughly test new features before deploying them to the public.
 
-## Mycroft (former Moriarty)
+## Mycroft
 * **Hostname:** mycroft.ugent.be
 * **Type:** Physical machine
 * **CPU:** 2 x Intel Xeon E5 - 2650 v2 (8 cores / 16 threads, 2.6GHz, 20MiB cache)
 * **RAM:** 320GiB
-* **Storage:** 8 x 900GiB 10K SAS HDD (3.2TiB directly useable), 160GiB SSD
-* **OS:** Ubuntu 20.04 LTS
+* **Storage:** 8 x 900GiB 10K SAS HDD (6.3TiB directly useable), 2 * 160GiB SSD, 5 * 300GiB 10K SAS HDD (1.2TiB directly useable)
+* **OS:** Debian 12 (with Proxmox)
 * **Installed in:** September, 2014
-* **Description:** Moriarty is our second physical machine that directly runs a full instance of the Unipept API server.
+* **Description:** Mycroft is a physcial machine, located in S10 (self-managed) which hosts some virtual machines.
+
+### Sherlock
+* **Hostname:** sherlock.ugent.be
+* **Type:** VM, managed by mycroft.ugent.be
+* **CPU:** 8 threads
+* **RAM:** 160GiB
+* **Storage:** 4TiB HDD
+* **OS:** Ubuntu 22.04 LTS
+* **Description:** Sherlock is a VM that runs one of the Unipept API instances.
 
 ## VM's managed by DICT
 Some of the virtual machines that are being used by Unipept are hosted by the central UGent infrastructure. 
