@@ -169,3 +169,9 @@ We are going to use Capistrano to deploy the Unipept API package on the remote s
 ```
 
 * Save the file, close the editor and restart apache2: `sudo systemctl restart apache2`.
+
+# Known issues / problems
+
+**Issues with different versions of strscan**
+
+Sometimes a different version of the default gem `strscan` is installed on the system, which causes Passenger to crash on startup. In order to resolve this issue, go to the project folder (`cd ~/unipept/rails/current`) and run `gem install strscan -v 3.0.4`.
