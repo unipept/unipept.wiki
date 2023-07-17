@@ -90,7 +90,7 @@ The next big step in setting up a new Unipept API server consists of installing 
 **1. Install Apache2 and Passenger**
 
 * In order to install Apache2, run `sudo apt install apache2`. After this command completes, check that Apache2 is running by opening the server's IP-address in a web browser (for example: patty.ugent.be).
-* Then, install Passenger by following the instructions in [this guide](https://www.phusionpassenger.com/library/walkthroughs/deploy/ruby/digital_ocean/apache/oss/bionic/install_passenger.html).
+* Then, install Passenger by following the instructions in [this guide](https://www.phusionpassenger.com/docs/advanced_guides/install_and_upgrade/standalone/install/oss/jammy.html).
 * Install some Apache2 extensions that are required later on:
     * `sudo a2enmod headers`
     * `sudo a2enmod expires`
