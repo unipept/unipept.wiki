@@ -124,6 +124,8 @@ We are going to use Capistrano to deploy the Unipept API package on the remote s
         # However, you must set it for any further virtual host explicitly.
         #ServerName www.example.com
 
+        ServerName patty.ugent.be
+
         ServerAdmin unipept@ugent.be
         DocumentRoot /home/unipept/rails/current/public
 
