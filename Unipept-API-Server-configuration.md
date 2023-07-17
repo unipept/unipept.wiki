@@ -85,3 +85,85 @@ innodb_write_io_threads = 64
 * Restart MySQL: `sudo systemctl restart mysql`
 
 # Setting up Passenger and Apache2 for the Unipept API
+The next big step in setting up a new Unipept API server consists of installing the Apache2 web server software and Passenger. Passenger is a server application that runs on top of Apache2 and takes care of executing Ruby-on-Rails projects.
+
+**1. Install Apache2 and Passenger**
+
+* In order to install Apache2, run `sudo apt install apache2`. After this command completes, check that Apache2 is running by opening the server's IP-address in a web browser (for example: patty.ugent.be).
+* Then, install Passenger by following the instructions in [this guide](https://www.phusionpassenger.com/library/walkthroughs/deploy/ruby/digital_ocean/apache/oss/bionic/install_passenger.html).
+* Install some Apache2 extensions that are required later on:
+    * `sudo a2enmod headers`
+    * `sudo a2enmod expires`
+* Restart Apache2: `sudo systemctl restart apache2`
+
+**2. Install RVM (Ruby Version Manager)**
+
+* Before we can deploy the Unipept API, we need to install Ruby and Rails. RVM is a little utility that helps us to install different versions of Ruby at the same time and easily keep them up-to-date. Follow the instructions [here](https://rvm.io/rvm/install) to install and set-up RVM on your system.
+* Once RVM is properly installed, install Ruby 3.1.2 (or whatever Ruby version is specified by Unipept) by running `rvm install ruby-3.1.2`.
+* Install some extra dependencies required by Unipept: 
+    * `sudo apt-get install libmysqlclient-dev`
+
+**3. Deploy the Unipept API**
+
+We are going to use Capistrano to deploy the Unipept API package on the remote server:
+* Open the Unipept API repository on your local machine in a terminal.
+* Deploy the code to the new API-server by running `cap prod deploy server=patty.ugent.be`. Replace `patty.ugent.be` with the server address to which you want to deploy the latest version of the Unipept API.
+
+**4. Configure Passenger**
+
+* Open the Apache2 config file for the Unipept virtual host: `sudo nano /etc/apache2/sites-enabled/000-default.conf` and edit it such that it looks like this example config:
+
+```
+<VirtualHost *:80>
+        # The ServerName directive sets the request scheme, hostname and port that
+        # the server uses to identify itself. This is used when creating
+        # redirection URLs. In the context of virtual hosts, the ServerName
+        # specifies what hostname must appear in the request's Host: header to
+        # match this virtual host. For the default virtual host (this file) this
+        # value is not decisive as it is used as a last resort host regardless.
+        # However, you must set it for any further virtual host explicitly.
+        #ServerName www.example.com
+
+        ServerAdmin unipept@ugent.be
+        DocumentRoot /home/unipept/rails/current/public
+
+        Protocols h2 http/1.1
+
+        <Directory /home/unipept/rails/current/public>
+            Options +ExecCGI +FollowSymLinks -MultiViews
+            AddHandler cgi-script .cgi
+            AllowOverride all
+            Require all granted
+            Allow from all
+        </Directory>
+
+        # production only
+        # The Expires* directives requires the Apache module `mod_expires` to be enabled.
+        <Location ~ "/assets/[^w].*">
+            # Use of ETag is discouraged when Last-Modified is present
+            Header unset ETag
+            FileETag None
+            # RFC says only cache for 1 year
+            ExpiresActive On
+            ExpiresDefault "access plus 1 year"
+        </Location>
+
+
+        ErrorLog ${APACHE_LOG_DIR}/error.log
+
+        # Possible values include: debug, info, notice, warn, error, crit,
+        # alert, emerg.
+        LogLevel warn
+
+        CustomLog ${APACHE_LOG_DIR}/access.log combined
+
+        # For most configuration files from conf-available/, which are
+        # enabled or disabled at a global level, it is possible to
+        # include a line for only one particular virtual host. For example the
+        # following line enables the CGI configuration for this host only
+        # after it has been globally disabled with "a2disconf".
+        #Include conf-available/serve-cgi-bin.conf
+</VirtualHost>
+```
+
+* Save the file, close the editor and restart apache2: `sudo systemctl restart apache2`.
