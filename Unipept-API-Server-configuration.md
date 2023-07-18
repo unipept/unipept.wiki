@@ -3,7 +3,7 @@ This document serves as a guide for setting up a Unipept API server from scratch
 * **OS-partition** mounted on `/`: typically a small partition of around 32GiB that keeps track of the OS and some configuration files. This partition can easily be snapshotted for backups since it does not hold the data required for the Unipept API itself.
 * **Data-partition** mounted on `/mnt/data`: a big partition of 4TiB that is meant to keep track of the MySQL-database files themselves.
 
-In order to properly configure the API VMs, you should checkout the information and steps below.
+In order to properly configure the API VMs, you should checkout the information and steps below. Please also refer to the information described in [this guide](General-server-configuration) for some general tips and tricks for setting up a new Unipept server.
 
 # Format and mount data partition
 First, we have to make sure that the big data partition that can be used by MySQL is formatted and mounted in the appropriate location.
