@@ -66,18 +66,8 @@ Finally, we are going to update some more of the default MySQL server settings s
 * Edit the server config file: `/etc/mysql/mysql.conf.d/mysqld.cnf`
 * Paste these lines in the config file and save:
 ```
-table_open_cache        = 10000
-sort_buffer_size        = 32M
-read_buffer_size        = 32M
-read_rnd_buffer_size    = 32M
-net_buffer_length       = 2K
-thread_stack            = 128K
-innodb_buffer_pool_size = 80G
-innodb_redo_log_capacity = 2047M
-innodb_log_buffer_size  = 8M
-innodb_flush_log_at_trx_commit = 0
-tmp_table_size          = 1G
-max_heap_table_size     = 1G
+innodb_buffer_pool_size  = 160G
+innodb_buffer_pool_instances = 6
 innodb_file_per_table
 innodb_read_io_threads  = 64
 innodb_write_io_threads = 64
