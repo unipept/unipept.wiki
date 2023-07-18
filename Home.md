@@ -23,6 +23,7 @@ These wiki pages are spread over the different Unipept repositories in such a wa
 
 # Server configurations
 This section provides an overview of all the different server configurations that are active for the Unipept infrastructure.
+* [General server configuration](General-server-configuration)
 * [Configuration of the Unipept Web Server](unipept-web-server-configuration)
 * [Configuration of the Unipept API Load Balancer](unipept-api-load-balancer-configuration)
 * [Configuration of the Unipept API Servers](unipept-api-server-configuration)
