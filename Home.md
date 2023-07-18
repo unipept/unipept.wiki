@@ -46,6 +46,8 @@ A lot of different machines are required in order to power the Unipept platform 
 * **CPU:** 12 threads
 * **RAM:** 300GiB
 * **Storage:** 4TiB SSD
+* **Seq read benchmark speed:** [1.2GB/s](Patty-‐-Disk-benchmark-results)
+* **Seq write benchmark speed:** [733MB/s ](Patty-‐-Disk-benchmark-results)
 * **OS:** Ubuntu 22.04 LTS
 * **Description:** Patty is a VM that runs one of the Unipept API instances.
 
