@@ -3,7 +3,7 @@ Since Unipept has multiple API-servers that are handling client's requests, we h
 # HAProxy configuration
 The configuration file for HAProxy can be found in `/etc/haproxy/haproxy.cfg` and looks like this:
 
-```
+```HAProxy
 global
 	log /dev/log	local0
 	log /dev/log	local1 notice
