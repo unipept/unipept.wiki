@@ -1,7 +1,7 @@
 Since Unipept has multiple API-servers that are handling client's requests, we have set up a separate load balancer that spreads all requests that it receives over the different servers. HAProxy is a software package that is handling all of this for us and the full configuration of this load balancer can be found in this document.
 
 # HAProxy configuration
-The configuration file for HAProxy can be found in `/etc/haproxy/haproxy.cfg` and looks like this:
+The configuration file for HAProxy can be found in `/etc/haproxy/haproxy.cfg` and looks like this. An explanation for each of the different non-standard configuration options is provided in comments in this file.
 
 ```HAProxy
 global
