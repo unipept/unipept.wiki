@@ -23,8 +23,8 @@ global
         ssl-default-bind-ciphersuites TLS_AES_128_GCM_SHA256:TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256
         ssl-default-bind-options ssl-min-ver TLSv1.2 no-tls-tickets
 
-# These values are defaults that are taken over by all frontend and backend sections below. These can still be overriden if they are specified
-# again in one of the frontend and backend blocks.
+# These values are defaults that are taken over by all frontend and backend sections below. These can 
+# still be overriden if they are specified again in one of the frontend and backend blocks.
 defaults
 	log	global
 	mode	http
@@ -34,7 +34,8 @@ defaults
         timeout connect 5s
         # This setting measures inactivity during a period that we expect the client to be speaking.
         timeout client  5s
-        # This setting measures inactivity during a period that we expect the backend server to be speaking.
+        # This setting measures inactivity during a period that we expect the backend server to be 
+        # speaking.
         timeout server  1800s
 	errorfile 400 /etc/haproxy/errors/400.http
 	errorfile 403 /etc/haproxy/errors/403.http
@@ -61,17 +62,18 @@ frontend handlers
 	bind *:443 ssl crt /etc/ssl/unipeptapi.ugent.be/unipeptapi.ugent.be.pem alpn h2,http1.1
         # Keep track of the last 100k HTTP-requests and from which ipv6 address they originated.
         # The records in this table are automatically removed after 120s (expire 120s)
-        # By setting http_req_rate(60s) we are telling HAProxy to count the amount of requests made by each IP-address
-        # in the last 60s.
+        # By setting http_req_rate(60s) we are telling HAProxy to count the amount of requests made by
+        # each IP-address in the last 60s.
 	stick-table type ipv6 size 100k expire 120s store http_req_rate(60s)
         # Sticky counter in which the sticky table requests are stored
 	http-request track-sc0 src
 
-	# Allow 5000 requests per minute from a client. If more requests are mode, respond with a status 429 (Too Many Requests) error.
+	# Allow 5000 requests per minute from a client. If more requests are mode, respond with a status
+        # 429 (Too Many Requests) error.
 	# http-request deny deny_status 429 if { sc_http_req_rate(0) gt 5000 }
 
-        # Automatically redirect traffic to https if it came from http. This is disabled for the API for performance reasons since
-        # some clients don't want to use HTTPS
+        # Automatically redirect traffic to https if it came from http. This is disabled for the API 
+        # for performance reasons since some clients don't want to use HTTPS
 	# redirect scheme https code 301 if !{ ssl_fc }
 
 	acl letsencrypt-acl path_beg /.well-known/acme-challenge/
@@ -87,13 +89,15 @@ backend handlers
         # GZIP responses from the backend servers before sending them to clients.
 	filter compression
 	compression algo gzip
-        # Always send new requests to the backend handler that is currently handling the least amount of connections.
+        # Always send new requests to the backend handler that is currently handling the least amount 
+        # of connections.
 	balance leastconn
 	mode http
         # Check if a backend server is still healthy by periodically contacting a specific endpoint.
 	option httpchk
-        # The metadata endpoint does use the database and is very lightweight, making it an ideal candidate to use
-        # for the HTTP check method. This way we check if both apache and mysql are still functioning on the handler.
+        # The metadata endpoint does use the database and is very lightweight, making it an ideal 
+        # candidate to use for the HTTP check method. This way we check if both apache and mysql 
+        # are still functioning on the handler.
 	http-check send meth GET uri /private_api/metadata.json
 
         # List of the different backend servers that are available for handling Unipept API-requests.
