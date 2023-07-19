@@ -119,6 +119,10 @@ We are going to use Capistrano to deploy the Unipept API package on the remote s
         ServerAdmin unipept@ugent.be
         DocumentRoot /home/unipept/rails/current/public
 
+        PassengerMaxPoolSize 20
+        PassengerMinInstances 10
+        PassengerPreStart http://patty.ugent.be
+
         Protocols h2 http/1.1
 
         <Directory /home/unipept/rails/current/public>
