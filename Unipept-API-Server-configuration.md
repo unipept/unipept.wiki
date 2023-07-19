@@ -65,7 +65,7 @@ Finally, we are going to update some more of the default MySQL server settings s
 
 * Edit the server config file: `/etc/mysql/mysql.conf.d/mysqld.cnf`
 * Paste these lines in the config file and save:
-```
+```INI
 innodb_buffer_pool_size  = 160G
 innodb_buffer_pool_instances = 6
 innodb_file_per_table
@@ -103,7 +103,7 @@ We are going to use Capistrano to deploy the Unipept API package on the remote s
 
 * Open the Apache2 config file for the Unipept virtual host: `sudo nano /etc/apache2/sites-enabled/000-default.conf` and edit it such that it looks like this example config:
 
-```
+```ApacheConf
 <VirtualHost *:80>
         # The ServerName directive sets the request scheme, hostname and port that
         # the server uses to identify itself. This is used when creating
