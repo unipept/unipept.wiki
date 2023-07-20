@@ -1,6 +1,6 @@
 Since Unipept has multiple API-servers that are handling client's requests, we have set up a separate load balancer that spreads all requests that it receives over the different servers. HAProxy is a software package that is handling all of this for us and the full configuration of this load balancer can be found in this document.
 
-# HAProxy configuration
+# Load balancing / HAProxy configuration
 The configuration file for HAProxy can be found in `/etc/haproxy/haproxy.cfg` and looks like this. An explanation for each of the different non-standard configuration options is provided in comments in this file.
 
 ```HAProxy
@@ -101,10 +101,41 @@ backend handlers
 	http-check send meth GET uri /private_api/metadata.json
 
         # List of the different backend servers that are available for handling Unipept API-requests.
-	server node1 patty.ugent.be:80 check maxconn 100
-	#server node2 rick.ugent.be:80 check maxconn 100
+	server patty patty.ugent.be:80 check maxconn 100
+	#server rick rick.ugent.be:80 check maxconn 100
 ```
 
 # Logging and monitoring server status
-In order to check the amount of requests that are being made to the Unipept API, which endpoints are the most popular and how many server resources are being consumed, we have set up a system that automatically analyses and summarizes HAProxy logs and sends information to a data collection server.
+In order to check the amount of requests that are being made to the Unipept API, which endpoints are the most popular and how many server resources are being consumed, we have set up a system that automatically analyses and summarizes HAProxy logs and keeps this summary in a local MySQL database that can be accessed by Grafana.
 
+## Install and configure logrotate
+We want to keep track of HAProxy's log files from the last 30 days. In order to keep things structured, we are going to install the logrotate package that is going to process the log file once every day, store it in a separate file and clear the original one. Once a backlogged file is 30 days old, it will automatically be removed and replaced by a new one.
+
+* So, first install logrotate by running `sudo apt install logrotate`.
+* Then, create a new logrotate config file for HAProxy with `sudo nano -c /etc/logrotate.d/haproxy` and paste in the following configuration:
+```logrotate
+/var/log/haproxy.log {
+    daily
+    # Keep backlog of the last 30 days
+    rotate 30
+    missingok
+    notifempty
+    compress
+    # Delay compressing the current log file to the next day
+    delaycompress
+    postrotate
+        [ ! -x /usr/lib/rsyslog/rsyslog-rotate ] || /usr/lib/rsyslog/rsyslog-rotate
+    endscript
+}
+```
+* Check that a logrotate timer has been made that automatically triggers at midnight. This timer lives in `/lib/systemd/system/logrotate.timer ` and `/lib/systemd/system/logrotate.service`. These are normally installed on the system by default.
+
+
+## Download Unipept's monitoring script
+We have developed our own script for parsing and transforming the data from HAProxy's HALog utility, which we are going to download now. Go back to the home directory of the current user and clone the repository `git clone https://github.com/unipept/unipept-utilities.git`.
+
+## Install and configure MySQL server
+In order to keep track of the log summary that will be produced by a self-made script, we are going to need MySQL server and properly configure it.
+
+* Start by following [this guide](https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-22-04) of DigitalOcean on how to install and set up the MySQL server. Make sure to use the username root for the MySQL root user and run through the mysql_secure_installation script such that the server is only accessible from the localhost and that anonymous access is disabled.
+* Create a new database called `load_balancer_stats` by running `mysql -uroot -p$PASSWORD < ~/unipept-utilities/scripts/halog-collector/schema/default_schema.sql`. Replace `$PASSWORD` with the password of your MySQL installation that you chose during the previous step.
