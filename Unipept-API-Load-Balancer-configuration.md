@@ -108,7 +108,8 @@ backend handlers
 # Logging and monitoring server status
 In order to check the amount of requests that are being made to the Unipept API, which endpoints are the most popular and how many server resources are being consumed, we have set up a system that automatically analyses and summarizes HAProxy logs and keeps this summary in a local MySQL database that can be accessed by Grafana.
 
-## Install and configure logrotate
+**1. Install and configure logrotate**
+
 We want to keep track of HAProxy's log files from the last 30 days. In order to keep things structured, we are going to install the logrotate package that is going to process the log file once every day, store it in a separate file and clear the original one. Once a backlogged file is 30 days old, it will automatically be removed and replaced by a new one.
 
 * So, first install logrotate by running `sudo apt install logrotate`.
@@ -131,10 +132,12 @@ We want to keep track of HAProxy's log files from the last 30 days. In order to 
 * Check that a logrotate timer has been made that automatically triggers at midnight. This timer lives in `/lib/systemd/system/logrotate.timer ` and `/lib/systemd/system/logrotate.service`. These are normally installed on the system by default.
 
 
-## Download Unipept's monitoring script
+**2. Download Unipept's monitoring script**
+
 We have developed our own script for parsing and transforming the data from HAProxy's HALog utility, which we are going to download now. Go back to the home directory of the current user and clone the repository `git clone https://github.com/unipept/unipept-utilities.git`.
 
-## Install and configure MySQL server
+**3. Install and configure MySQL server**
+
 In order to keep track of the log summary that will be produced by a self-made script, we are going to need MySQL server and properly configure it.
 
 * Start by following [this guide](https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-22-04) of DigitalOcean on how to install and set up the MySQL server. Make sure to use the username root for the MySQL root user and run through the mysql_secure_installation script such that the server is only accessible from the localhost and that anonymous access is disabled.
