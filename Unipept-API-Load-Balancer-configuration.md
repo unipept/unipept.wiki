@@ -129,16 +129,72 @@ We want to keep track of HAProxy's log files from the last 30 days. In order to 
     endscript
 }
 ```
-* Check that a logrotate timer has been made that automatically triggers at midnight. This timer lives in `/lib/systemd/system/logrotate.timer ` and `/lib/systemd/system/logrotate.service`. These are normally installed on the system by default.
-
+* Check that a logrotate timer has been made that automatically triggers at midnight. This timer lives in `/lib/systemd/system/logrotate.timer ` and `/lib/systemd/system/logrotate.service`. These are normally installed on the system by default. Make sure that 
 
 **2. Download Unipept's monitoring script**
 
-We have developed our own script for parsing and transforming the data from HAProxy's HALog utility, which we are going to download now. Go back to the home directory of the current user and clone the repository `git clone https://github.com/unipept/unipept-utilities.git`.
+We have developed our own script for parsing and transforming the data from HAProxy's HALog utility, which we are going to download now:
+
+* Navigate into `/usr/local/bin` and clone the repository `git clone https://github.com/unipept/unipept-utilities.git`.
+* Install NVM (Node Version Manager): `curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash`.
+* In order to start using NVM, we must first source our profile: `source ~/.bashrc`.
+* Install Node 20 (or higher) and set as the default: `nvm install 20 && nvm alias default 20`.
+* Globally install yarn which we need for the `halog-collector` script's dependencies: `npm install --global yarn`.
+* Navigate into the `halog-collector` scripts directory: `cd /usr/local/bin/unipept-utilities/scripts/halog-collector`.
+* Install all required Node-packages: `yarn install`.
 
 **3. Install and configure MySQL server**
 
 In order to keep track of the log summary that will be produced by a self-made script, we are going to need MySQL server and properly configure it.
 
 * Start by following [this guide](https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-22-04) of DigitalOcean on how to install and set up the MySQL server. Make sure to use the username root for the MySQL root user and run through the mysql_secure_installation script such that the server is only accessible from the localhost and that anonymous access is disabled.
-* Create a new database called `load_balancer_stats` by running `mysql -uroot -p$PASSWORD < ~/unipept-utilities/scripts/halog-collector/schema/default_schema.sql`. Replace `$PASSWORD` with the password of your MySQL installation that you chose during the previous step.
+* Create a new database called `load_balancer_stats` by running `mysql -uroot -p$PASSWORD < /usr/local/bin/unipept-utilities/scripts/halog-collector/schema/default_schema.sql`. Replace `$PASSWORD` with the password of your MySQL installation that you chose during the previous step.
+* Create a new user for the MySQL database that can only read data. This user will be used later-on by Grafana and protects our database from accidentally deleting data. Therefor, open a new MySQL-terminal: `mysql -uroot -p$PASSWORD` (replace `$PASSWORD` with the real deal) and execute the following SQL commands one by one:
+```SQL
+# Replace $password with the real thing!
+CREATE USER 'grafana'@'localhost' IDENTIFIED BY '$password';
+GRANT SELECT ON load_balancer_stats.* TO 'grafana'@'localhost';
+FLUSH PRIVILEGES;
+```
+
+**4. Automatically run halog-collector once a day**
+
+We are going to produce statistics for our load balancer once a day and therefor need to run the `halog-collector` script at a fixed point in time every day. We will be setting up a new systemd service and timer for this purpose.
+
+* Create a new script that will automatically call `halog-collector` with the correct parameters: `sudo nano -c /usr/local/bin/halog-collector.sh` and paste the following contents in there (replace `PASSWORD` and `USER` with the correct credentials for your installation of MySQL):
+
+```bash
+#!/usr/bin/env bash
+
+DB_NAME="load_balancer_stats"
+DB_USER="USER"
+DB_PASS="PASSWORD"
+
+cat /var/log/haproxy.log.1 | halog -u -H | node /home/unipept/unipept-utilities/scripts/halog-collector/collect.js
+```
+* Make the new script executable: `chmod u+x /usr/local/bin/halog-collector.sh`.
+* Create a new systemd service: `sudo nano -c /lib/systemd/system/halog-collector.service` and add the following contents to this file:
+```
+[Unit]
+Description=Collects and summarizes HALog-files
+# This service should only be started once logrotate is finished
+After=logrotate.service
+RequiresMountsFor=/var/log
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/halog-collector.sh
+```
+* Now, create a systemd timer that will accompany the service that we've just construced. Create new file (`sudo nano -c /lib/systemd/system/halog-collector.timer`) and add the following contents:
+```
+[Unit]
+Description=Daily summary of load balancing endpoints
+
+[Timer]
+OnCalendar=daily
+AccuracySec=1h
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+```
