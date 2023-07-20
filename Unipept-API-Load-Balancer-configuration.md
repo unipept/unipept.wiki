@@ -167,8 +167,8 @@ We are going to produce statistics for our load balancer once a day and therefor
 #!/usr/bin/env bash
 
 DB_NAME="load_balancer_stats"
-DB_USER="root"
-DB_PASS="ROIl@nd"
+DB_USER="USER"
+DB_PASS="PASSWORD"
 DB_PORT=22
 
 # Always process the HAProxy log from yesterday
