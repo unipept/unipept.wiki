@@ -167,10 +167,12 @@ We are going to produce statistics for our load balancer once a day and therefor
 #!/usr/bin/env bash
 
 DB_NAME="load_balancer_stats"
-DB_USER="USER"
-DB_PASS="PASSWORD"
+DB_USER="root"
+DB_PASS="ROIl@nd"
+DB_PORT=22
 
-cat /var/log/haproxy.log.1 | halog -u -H | node /home/unipept/unipept-utilities/scripts/halog-collector/collect.js
+# Always process the HAProxy log from yesterday
+cat /var/log/haproxy.log.1 | halog -u -H | node /usr/local/bin/unipept-utilities/scripts/halog-collector/collect.js "$DB_USER" "$DB_PASS" "$DB_PORT" "$DB_NAME"
 ```
 * Make the new script executable: `chmod u+x /usr/local/bin/halog-collector.sh`.
 * Create a new systemd service: `sudo nano -c /lib/systemd/system/halog-collector.service` and add the following contents to this file:
