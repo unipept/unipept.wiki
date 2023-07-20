@@ -152,9 +152,14 @@ In order to keep track of the log summary that will be produced by a self-made s
 * Create a new user for the MySQL database that can only read data. This user will be used later-on by Grafana and protects our database from accidentally deleting data. Therefor, open a new MySQL-terminal: `mysql -uroot -p$PASSWORD` (replace `$PASSWORD` with the real deal) and execute the following SQL commands one by one:
 ```SQL
 # Replace $password with the real thing!
-CREATE USER 'grafana'@'localhost' IDENTIFIED BY '$password';
+CREATE USER 'grafana'@'%' IDENTIFIED BY '$password';
 GRANT SELECT ON load_balancer_stats.* TO 'grafana'@'localhost';
 FLUSH PRIVILEGES;
+```
+* In order for this MySQL server to be accessible from the Grafana host, we need to expose the database on a specific port (I chose 4840 in this example). Open the server's configuration (`sudo nano -c /etc/mysql/mysql.conf.d/mysqld.cnf`) and make the following changes:
+```ini
+Port = 4840
+bind-address = xxx.xxx.xxx.xxx # actual server's IP address
 ```
 
 **4. Automatically run halog-collector once a day**
@@ -169,7 +174,7 @@ We are going to produce statistics for our load balancer once a day and therefor
 DB_NAME="load_balancer_stats"
 DB_USER="USER"
 DB_PASS="PASSWORD"
-DB_PORT=22
+DB_PORT="4840"
 
 # Always process the HAProxy log from yesterday
 cat /var/log/haproxy.log.1 | halog -u -H | node /usr/local/bin/unipept-utilities/scripts/halog-collector/collect.js "$DB_USER" "$DB_PASS" "$DB_PORT" "$DB_NAME"
