@@ -164,6 +164,7 @@ We are going to use Capistrano to deploy the Unipept API package on the remote s
 ```
 
 * Save the file, close the editor and restart apache2: `sudo systemctl restart apache2`.
+* Make sure that the correct permissions are set for the home directory: `chmod -R +x ~`.
 
 # Known issues / problems
 
