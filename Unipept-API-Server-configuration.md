@@ -89,7 +89,7 @@ The next big step in setting up a new Unipept API server consists of installing 
 
 **2. Install RVM (Ruby Version Manager)**
 
-* Before we can deploy the Unipept API, we need to install Ruby and Rails. RVM is a little utility that helps us to install different versions of Ruby at the same time and easily keep them up-to-date. Follow the instructions [here](https://rvm.io/rvm/install) to install and set-up RVM on your system.
+* Before we can deploy the Unipept API, we need to install Ruby and Rails. RVM is a little utility that helps us to install different versions of Ruby at the same time and easily keep them up-to-date. Follow the instructions [here](https://rvm.io/rvm/install) to install and set-up RVM on your system. Do not use the Ubuntu-specific packages, but rather follow the guide for general Linux-based systems.
 * Once RVM is properly installed, install Ruby 3.1.2 (or whatever Ruby version is specified by Unipept) by running `rvm install ruby-3.1.2`.
 * Install some extra dependencies required by Unipept: 
     * `sudo apt-get install libmysqlclient-dev`
