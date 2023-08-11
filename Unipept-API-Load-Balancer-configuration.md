@@ -23,7 +23,7 @@ global
         ssl-default-bind-ciphersuites TLS_AES_128_GCM_SHA256:TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256
         ssl-default-bind-options ssl-min-ver TLSv1.2 no-tls-tickets
 
-# These values are defaults that are taken over by all frontend and backend sections below. These can 
+# These values are defaults that are taken over by all frontend and backend sections below. These can
 # still be overriden if they are specified again in one of the frontend and backend blocks.
 defaults
 	log	global
@@ -34,7 +34,7 @@ defaults
         timeout connect 5s
         # This setting measures inactivity during a period that we expect the client to be speaking.
         timeout client  5s
-        # This setting measures inactivity during a period that we expect the backend server to be 
+        # This setting measures inactivity during a period that we expect the backend server to be
         # speaking.
         timeout server  1800s
 	errorfile 400 /etc/haproxy/errors/400.http
@@ -68,41 +68,72 @@ frontend handlers
         # Sticky counter in which the sticky table requests are stored
 	http-request track-sc0 src
 
+	# Allow HAProxy to scan the body of requests
+	option http-buffer-request
+
 	# Allow 5000 requests per minute from a client. If more requests are mode, respond with a status
         # 429 (Too Many Requests) error.
 	# http-request deny deny_status 429 if { sc_http_req_rate(0) gt 5000 }
 
-        # Automatically redirect traffic to https if it came from http. This is disabled for the API 
+        # Automatically redirect traffic to https if it came from http. This is disabled for the API
         # for performance reasons since some clients don't want to use HTTPS
 	# redirect scheme https code 301 if !{ ssl_fc }
 
 	acl letsencrypt-acl path_beg /.well-known/acme-challenge/
 	use_backend letsencrypt if letsencrypt-acl
 
-        # Redirect all traffic from clients to the handlers in the "handlers" backend
-	default_backend handlers
+	acl is_pept2data path_beg /mpa/pept2data
+	acl is_peptinfo path_beg /api/v2/peptinfo
+	acl is_protinfo path_beg /api/v2/protinfo
+	acl is_missed_cleavage req.body -m reg \"missed\":[^,]*true
+
+        use_backend ssd_handlers if is_pept2data is_missed_cleavage
+	use_backend ssd_handlers if is_peptinfo || is_protinfo
+
+	default_backend all_handlers
 
 backend letsencrypt
 	server letsencrypt 127.0.0.1:8888
 
-backend handlers
+backend ssd_handlers
         # GZIP responses from the backend servers before sending them to clients.
-	filter compression
-	compression algo gzip
-        # Always send new requests to the backend handler that is currently handling the least amount 
+        filter compression
+        compression algo gzip
+        # Always send new requests to the backend handler that is currently handling the least amount
         # of connections.
-	balance leastconn
-	mode http
+        balance leastconn
+        mode http
         # Check if a backend server is still healthy by periodically contacting a specific endpoint.
-	option httpchk
-        # The metadata endpoint does use the database and is very lightweight, making it an ideal 
-        # candidate to use for the HTTP check method. This way we check if both apache and mysql 
+        option httpchk
+        # The metadata endpoint does use the database and is very lightweight, making it an ideal
+        # candidate to use for the HTTP check method. This way we check if both apache and mysql
         # are still functioning on the handler.
-	http-check send meth GET uri /private_api/metadata.json
+        http-check send meth GET uri /private_api/metadata.json
 
         # List of the different backend servers that are available for handling Unipept API-requests.
 	server patty patty.ugent.be:80 check maxconn 100
-	#server rick rick.ugent.be:80 check maxconn 100
+	server selma selma.ugent.be:80 check maxconn 100
+
+backend all_handlers
+        # GZIP responses from the backend servers before sending them to clients.
+        filter compression
+        compression algo gzip
+        # Always send new requests to the backend handler that is currently handling the least amount
+        # of connections.
+        balance leastconn
+        mode http
+        # Check if a backend server is still healthy by periodically contacting a specific endpoint.
+        option httpchk
+        # The metadata endpoint does use the database and is very lightweight, making it an ideal
+        # candidate to use for the HTTP check method. This way we check if both apache and mysql
+        # are still functioning on the handler.
+        http-check send meth GET uri /private_api/metadata.json
+
+        # List of the different backend servers that are available for handling Unipept API-requests.
+        server patty patty.ugent.be:80 check maxconn 100
+        server selma selma.ugent.be:80 check maxconn 100
+	server rick rick.ugent.be:80 check maxconn 100
+	server sherlock sherlock.ugent.be:80 check maxconn 100
 ```
 
 # Logging and monitoring server status
