@@ -14,17 +14,13 @@ Every peptide sequence in the database is associated with one or more proteins i
 
 | # Associated proteins  | # Peptides    |
 |------------------------|---------------|
-| $\ge 1$                | 1 342 470 765 |
-| $\ge 10$               | 38 697 211    |
-| $\ge 10^2$             | 2 921 880     |
-| $\ge 10^3$             | 217 923       |
-| $\ge 10^4$             | 13 009        |
-| $\ge 10^5$             | 119           |
-| $\ge 10^6$             | 1             |
-| $\ge 10^7$             | 1             |
-| $\ge 10^8$             | 1             |
-| $\ge 10^9$             | 1             |
-| $\ge 10^{10}$          | 0             |
+| $\ge 1$                | 1 342 470 764 |
+| $\ge 10$               | 38 697 210    |
+| $\ge 10^2$             | 2 921 879     |
+| $\ge 10^3$             | 217 922       |
+| $\ge 10^4$             | 13 008        |
+| $\ge 10^5$             | 118           |
+| $\ge 10^6$             | 0             |
 
 From this table, we can see that the amount of peptides that's associated with a large number of proteins decreases rapidly. There are only a little over 13k peptides that occur in 10k or more proteins. For these peptides, we expect the lowest common ancestor to be very generic (since the taxonomic diversity will *probably* be high). We cannot just assume that this expectation holds, and we will therefor be explicitly checking this.
 
@@ -90,3 +86,5 @@ Remarkable here are the 200 peptide sequences with an LCA at the species rank. T
 | 1          | Rhodobacter maris                 |
 
 The majority of these LCA's are viral. Now, since for some of these viruses (such as HIV or influenza) a lot of research is conducted and an enormous amount of different strains exist (that are all present in the UniProt database), this explains why there are still 200 peptides that occur in 10k or more proteins and that still have an LCA annotated at the species rank.
+
+In order to make future experiments easier to start with, these are some examples of sequences for eah
