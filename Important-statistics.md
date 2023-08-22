@@ -5,9 +5,9 @@ This document was last updated for the Unipept database constructed from UniProt
 
 * **Database version:** Unipept 2023.3 (based on UniProt 2023.3)
 * **Total proteins:** 248 497 366
-* **Average protein length:** 348 amino acids
+* **Average protein length:** 348.88 amino acids
 * **Total peptides:** 1 342 470 765 (~1.3 billion)
-* **Average peptide length:** 
+* **Average peptide length:** 18.83 amino acids
 
 # Protein counts distribution
 Every peptide sequence in the database is associated with one or more proteins in which the sequence occurs. The amount of proteins that a peptide is associated with can be differ drastically. The following table presents an overview of how many peptides are associated with $n$ or more proteins:
