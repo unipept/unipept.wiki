@@ -87,4 +87,31 @@ Remarkable here are the 200 peptide sequences with an LCA at the species rank. T
 
 The majority of these LCA's are viral. Now, since for some of these viruses (such as HIV or influenza) a lot of research is conducted and an enormous amount of different strains exist (that are all present in the UniProt database), this explains why there are still 200 peptides that occur in 10k or more proteins and that still have an LCA annotated at the species rank.
 
-In order to make future experiments easier to start with, these are some examples of sequences for eah
+In order to make future experiments easier to start with, these are some examples of sequences for some of the organisms that we got back:
+
+**Alphainfluenzavirus influenzae**
+```
+EVHLYYLEK
+QCFNPMLVELAEK
+LEQSGLPVGGNEK
+MMTNSQDTELSFTLTGDNTK
+SMEYDAVATTHSWLPK
+```
+
+**Human immunodeficiency virus**
+```
+LGPENPYNTPVFALK
+ALVELCTEMEK
+QLLSGLVQQQSNLLR
+AFSPEVLPMFSALSEGATPQDLNTMLNTVGGHQAAMQMLK
+GSPALFQSSMTR
+```
+
+**Hepatitis B virus**
+```
+FLWEWASAR
+LPVNRPLDWK
+QPTPLSPPLR
+LPMGVGLSPFLLAQFTSALCSVVR
+EFGASVELLSFLPSDFFPSLR
+```
