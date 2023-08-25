@@ -15,6 +15,7 @@ Every peptide sequence in the database is associated with one or more proteins i
 | # Associated proteins  | # Peptides    |
 |------------------------|---------------|
 | $\ge 1$                | 1 342 470 764 |
+| $\ge 2$                | 355 979 324   |
 | $\ge 10$               | 38 697 210    |
 | $\ge 10^2$             | 2 921 879     |
 | $\ge 10^3$             | 217 922       |
