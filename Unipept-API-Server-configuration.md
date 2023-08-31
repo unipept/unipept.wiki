@@ -17,10 +17,10 @@ First, we have to make sure that the big data partition that can be used by MySQ
 ```
 * Remount all disks: `sudo mount -a`.
 
-# Installing MySQL and preparing for the Unipept Database
-**1. Install MySQL Server**
+# Installing MariaDB and preparing for the Unipept Database
+**1. Install MariaDB Server**
 
-Follow [this guide](https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-22-04) by DigitalOcean on how to install MySQL server on a machine running Ubuntu. Make sure to use the username `root` for the MySQL root user and run through the `mysql_secure_installation` script such that the server is only accessible from the localhost and that anonymous access is disabled.
+Follow [this guide](https://www.digitalocean.com/community/tutorials/how-to-install-mariadb-on-ubuntu-22-04) by DigitalOcean on how to install MariaDB server on a machine running Ubuntu. Make sure to use the username `root` for the MySQL root user and run through the `mysql_secure_installation` script such that the server is only accessible from the localhost and that anonymous access is disabled.
 
 **2. Move database files to data partition**
 
