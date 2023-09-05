@@ -29,15 +29,7 @@ Since MySQL will use the small OS-partition to store the database files by defau
 * First, stop MySQL to ensure data integrity: `sudo systemctl stop mysql`.
 * Copy the data files that MySQL has already generated so far: `sudo rsync -av /var/lib/mysql /mnt/data`.
 * Rename the old data directory such that the files can be reset in case something goes wrong further down the line: `sudo mv /var/lib/mysql /var/lib/mysql.bak`.
-* Update the MySQL server configuration such that it points to the new data directory location: `sudo nano /etc/mysql/mysql.conf.d/mysqld.cnf
-` and update the property `datadir` to `datadir=/mnt/data/mysql`.
-* Configure AppArmor such that it allows MySQL to access the new directory: `sudo nano /etc/apparmor.d/tunables/alias` and update the following alias rule: 
-```
-alias /var/lib/mysql/ -> /mnt/data/mysql/,
-```
-* Restart apparmor: `sudo systemctl restart apparmor`.
-* Now, we also need to restart MySQL but due to some issues with checks in MySQL's startup script, we have to make some more adjustments. Follow [this step](https://www.digitalocean.com/community/tutorials/how-to-move-a-mysql-data-directory-to-a-new-location-on-ubuntu-20-04#step-4-restarting-mysql) in the DigitalOcean guide on how to overcome this problem.
-* Finally, restart MySQL: `sudo systemctl restart mysql`.
+* Update the MySQL server configuration such that it points to the new data directory location: `sudo nano /etc/mysql/mariadb.conf.d/50-server.cnf` and update the property `datadir` to `datadir=/mnt/data/mysql`.
 
 **3. Change MySQL temporary storage directory**
 
@@ -46,14 +38,7 @@ While loading and inserting all of the Unipept data into the MySQL database, MyS
 * First, stop MySQL: `sudo systemctl stop mysql`.
 * Create a new directory that can be used for the temporary files in `/mnt/data`: `sudo mkdir -p /mnt/data/tmp`.
 * Change ownership of this directory to the mysql user: `sudo chown mysql:mysql /mnt/data/tmp`.
-* Allow MySQL to access this directory in AppArmor: `sudo nano -c /etc/apparmor.d/usr.sbin.mysqld` and add these lines such that they are inside of the `/usr/sbin/mysqld {`-block:
-```
-# Allow custom temp file
-  /mnt/data/tmp r,
-  /mnt/data/tmp/** rw,
-```
-* Restart AppArmor to make sure the changes are in effect: `sudo systemctl restart apparmor`.
-* Now, update MySQL's config file such that it points to the new temp directory: `sudo nano /etc/mysql/mysql.conf.d/mysqld.cnf` and update the following line:
+* Now, update MySQL's config file such that it points to the new temp directory: `sudo nano /etc/mysql/mariadb.conf.d/50-server.cnf` and update the following line:
 ```
 tmpdir          = /mnt/data/tmp
 ```
@@ -63,7 +48,7 @@ tmpdir          = /mnt/data/tmp
 
 Finally, we are going to update some more of the default MySQL server settings such that they are optimal for Unipept's use case:
 
-* Edit the server config file: `/etc/mysql/mysql.conf.d/mysqld.cnf`
+* Edit the server config file: `/etc/mysql/mariadb.conf.d/50-server.cnf`
 * Paste these lines in the config file and save:
 ```INI
 innodb_buffer_pool_size  = 160G
