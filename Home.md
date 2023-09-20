@@ -64,6 +64,24 @@ A lot of different machines are required in order to power the Unipept platform 
 * **OS:** Ubuntu 22.04 LTS
 * **Description:** Selma is a staging VM that can be used to built new versions of the Unipept database and test new versions of the Unipept API.
 
+### Barney
+* **Hostname:** berna.ugent.be
+* **Type:** VM, managed by matt.ugent.be
+* **CPU:** 2 threads
+* **RAM:** 4GiB
+* **Storage:** 4TiB HDD
+* **OS:** TrueNAS
+* **Description:** Barney is a VM that is used for TimeMachine backups for the devices of Bart, Pieter and Tibo.
+
+### Krusty
+* **Hostname:** krusty.ugent.be
+* **Type:** VM, managed by matt.ugent.be
+* **CPU:** 12 threads
+* **RAM:** 128GiB
+* **Storage:** 2TiB SSD
+* **OS:** Ubuntu 22.04 LTS
+* **Description:** Krusty is a general purpose VM that is intended for computationally heavy tasks and research.
+
 ## Meeseeks
 * **Hostname:** meeseeks.ugent.be
 * **Type:** Physical machine
@@ -110,6 +128,15 @@ A lot of different machines are required in order to power the Unipept platform 
 * **Storage:** 4TiB HDD
 * **OS:** Ubuntu 22.04 LTS
 * **Description:** Sherlock is a VM that runs one of the Unipept API instances.
+
+### Aldridge
+* **Hostname:** aldridge.ugent.be
+* **Type:** VM, managed by mycroft.ugent.be
+* **CPU:** 4 threads
+* **RAM:** 64GiB
+* **Storage:** 1TiB HDD
+* **OS:** Windows 11
+* **Description:** Aldridge is a Windows VM that can be used for general purpose testing of Windows software.
 
 ## VM's managed by DICT
 Some of the virtual machines that are being used by Unipept are hosted by the central UGent infrastructure. 
