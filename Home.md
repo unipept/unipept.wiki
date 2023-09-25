@@ -65,7 +65,7 @@ A lot of different machines are required in order to power the Unipept platform 
 * **Description:** Selma is a staging VM that can be used to built new versions of the Unipept database and test new versions of the Unipept API.
 
 ### Barney
-* **Hostname:** berna.ugent.be
+* **Hostname:** barney.ugent.be
 * **Type:** VM, managed by matt.ugent.be
 * **CPU:** 2 threads
 * **RAM:** 4GiB
