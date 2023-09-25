@@ -78,9 +78,18 @@ A lot of different machines are required in order to power the Unipept platform 
 * **Type:** VM, managed by matt.ugent.be
 * **CPU:** 12 threads
 * **RAM:** 128GiB
-* **Storage:** 2TiB SSD
+* **Storage:** 2TiB SSD, 4TiB HDD
 * **OS:** Ubuntu 22.04 LTS
 * **Description:** Krusty is a general purpose VM that is intended for computationally heavy tasks and research.
+
+### Snowball
+* **Hostname:** snowball.ugent.be
+* **Type:** VM, managed by matt.ugent.be
+* **CPU:** 12 threads
+* **RAM:** 128GiB
+* **Storage:** 1TiB SSD, 4TiB HDD
+* **OS:** Ubuntu 22.04 LTS
+* **Description:** Snowball is a general purpose VM that is intended for computationally heavy tasks and research.
 
 ## Meeseeks
 * **Hostname:** meeseeks.ugent.be
