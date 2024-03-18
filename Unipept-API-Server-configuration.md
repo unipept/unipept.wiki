@@ -56,6 +56,7 @@ innodb_buffer_pool_instances = 6
 innodb_file_per_table
 innodb_read_io_threads  = 64
 innodb_write_io_threads = 64
+innodb_flush_log_at_trx_commit = 0
 ```
 * Restart MySQL: `sudo systemctl restart mysql`
 
