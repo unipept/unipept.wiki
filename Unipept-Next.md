@@ -1,4 +1,4 @@
-# Unipept Next: Introducing support for non-tryptic peptides
+# Introducing support for non-tryptic peptides
 We are happy to announce the release of Unipept Next, featuring a range of remarkable new enhancements and capabilities:
 
 * Faster! The taxonomic and functional analysis of a metaproteomics sample now takes even less time.
