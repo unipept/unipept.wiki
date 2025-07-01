@@ -2,7 +2,17 @@ Welcome to the Unipept wiki! This wiki serves as a source of information not pre
 
 These wiki pages are spread over the different Unipept repositories in such a way that each deals with the responsibilities of the associated repository. An overview with links to all installation and deployment guides, however, is also presented here.
 
-# Deploying Unipept
+# Deploying Unipept (Fully Automated)
+In order to speed up the update and deployment process of Unipept, we have developed a fully automatic update script.
+This script is part of the [unipept-utilities](https://github.com/unipept/unipept-utilities) repository and can be found in the `scripts/update-uniprot` folder.
+Updating and deploying Unipept through this script is the easiest and recommended way.
+Follow [this guide](https://github.com/unipept/unipept-utilities/wiki/Auto%E2%80%90update-suffix-array-to-newest-UniProtKB-version) for more information.
+
+Note that the Unipept API server will not automatically be started by this script, this is the only step that still needs to be performed manually.
+If you are, however, interested to see how the individual components of the Unipept ecosystem are set up, you can follow the steps and guides below.
+
+# Deploying Unipept (Detailed Overview)
+
 ## Unipept Database
 * [Build Unipept Data Tables](https://github.com/unipept/unipept-database/wiki/Building-the-database)
 * [Install and Configure OpenSearch](https://github.com/unipept/unipept-database/wiki/Setup-and-configure-OpenSearch)
