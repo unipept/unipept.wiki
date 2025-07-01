@@ -8,10 +8,10 @@ This script is part of the [unipept-utilities](https://github.com/unipept/unipep
 Updating and deploying Unipept through this script is the easiest and recommended way.
 Follow [this guide](https://github.com/unipept/unipept-utilities/wiki/Auto%E2%80%90update-suffix-array-to-newest-UniProtKB-version) for more information.
 
-Note that the Unipept API server will not automatically be started by this script, this is the only step that still needs to be performed manually.
+Note that the Unipept API server will not automatically be started by this script, this is the only step that still [needs to be performed manually](https://github.com/unipept/unipept-api/wiki/Deploying-the-Unipept-API).
 If you are, however, interested to see how the individual components of the Unipept ecosystem are set up, you can follow the steps and guides below.
 
-# Deploying Unipept (Detailed Overview)
+# Deploying Unipept (Step-by-Step)
 
 ## Unipept Database
 * [Build Unipept Data Tables](https://github.com/unipept/unipept-database/wiki/Building-the-database)
@@ -23,7 +23,6 @@ If you are, however, interested to see how the individual components of the Unip
 
 ## Unipept API
 * [Deploy the Unipept API manually](https://github.com/unipept/unipept-api/wiki/Deploying-the-Unipept-API)
-* [TODO - Deploy the Unipept API using GitHub Actions](deploy-unipept-api-using-github-actions)
 
 ## Unipept Web Application
 * [Deploy the Unipept Web Application manually](deploy-unipept-web-application-manually)
