@@ -4,15 +4,11 @@ These wiki pages are spread over the different Unipept repositories in such a wa
 
 # Deploying Unipept
 ## Unipept Database
-* [Deploy the Unipept Database using Docker](deploy-unipept-database-with-docker)
-* [Deploy the Unipept Database manually](deploy-unipept-database-manually)
+* [Build Unipept Data files]()
 
 ## Unipept Web Application
 * [Deploy the Unipept Web Application using GitHub Actions](deploy-unipept-web-application-using-github-actions)
 * [Deploy the Unipept Web Application manually](deploy-unipept-web-application-manually)
-
-## Unipept Web Components
-* [Publish a new version of the Unipept Web Components](publish-unipept-web-components)
 
 ## Unipept API
 * [Deploy the Unipept API using GitHub Actions](deploy-unipept-api-using-github-actions)
