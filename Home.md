@@ -4,7 +4,9 @@ These wiki pages are spread over the different Unipept repositories in such a wa
 
 # Deploying Unipept
 ## Unipept Database
-* [Build Unipept Data files]()
+* [Build Unipept Data Tables](https://github.com/unipept/unipept-database/wiki/Building-the-database)
+* [Install and Configure OpenSearch](https://github.com/unipept/unipept-database/wiki/Setup-and-configure-OpenSearch)
+* [Import Protein Metadata into OpenSearch](https://github.com/unipept/unipept-database/wiki/Build-and-import-proteins-into-OpenSearch)
 
 ## Unipept Web Application
 * [Deploy the Unipept Web Application using GitHub Actions](deploy-unipept-web-application-using-github-actions)
