@@ -9,7 +9,7 @@ These wiki pages are spread over the different Unipept repositories in such a wa
 * [Import Protein Metadata into OpenSearch](https://github.com/unipept/unipept-database/wiki/Build-and-import-proteins-into-OpenSearch)
 
 ## Unipept Index
-* [Build the Suffix Array](https://github.com/unipept/unipept-index/wiki/Building-the-suffix-array)
+* [Build the Suffix Array for Unipept](https://github.com/unipept/unipept-index/wiki/Building-the-suffix-array)
 
 ## Unipept API
 * [Deploy the Unipept API manually](https://github.com/unipept/unipept-api/wiki/Deploying-the-Unipept-API)
