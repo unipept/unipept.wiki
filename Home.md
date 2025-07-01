@@ -8,16 +8,19 @@ These wiki pages are spread over the different Unipept repositories in such a wa
 * [Install and Configure OpenSearch](https://github.com/unipept/unipept-database/wiki/Setup-and-configure-OpenSearch)
 * [Import Protein Metadata into OpenSearch](https://github.com/unipept/unipept-database/wiki/Build-and-import-proteins-into-OpenSearch)
 
-## Unipept Web Application
-* [Deploy the Unipept Web Application using GitHub Actions](deploy-unipept-web-application-using-github-actions)
-* [Deploy the Unipept Web Application manually](deploy-unipept-web-application-manually)
+## Unipept Index
+* [Build the Suffix Array](https://github.com/unipept/unipept-index/wiki/Building-the-suffix-array)
 
 ## Unipept API
-* [Deploy the Unipept API using GitHub Actions](deploy-unipept-api-using-github-actions)
-* [Deploy the Unipept API manually](deploy-unipept-api-manually)
+* [Deploy the Unipept API manually](https://github.com/unipept/unipept-api/wiki/Deploying-the-Unipept-API)
+* [TODO - Deploy the Unipept API using GitHub Actions](deploy-unipept-api-using-github-actions)
+
+## Unipept Web Application
+* [Deploy the Unipept Web Application manually](deploy-unipept-web-application-manually)
+* [TODO - Deploy the Unipept Web Application using GitHub Actions](deploy-unipept-web-application-using-github-actions)
 
 ## Unipept CLI
-* [Publish a new version of the Unipept CLI](publish-unipept-cli)
+* [TODO - Publish a new version of the Unipept CLI](publish-unipept-cli)
 
 # Server configurations
 This section provides an overview of all the different server configurations that are active for the Unipept infrastructure.
@@ -27,7 +30,7 @@ This section provides an overview of all the different server configurations tha
 * [Configuration of the Unipept API Servers](unipept-api-server-configuration)
 
 # Database
-* [Important statistics](important-statistics)
+* [Case Study - Important Statistics](important-statistics)
 
 # Infrastructure
 A lot of different machines are required in order to power the Unipept platform and all things that are associated with it. We have a few physical machines and a few virtual machines (either powered by these physical machines, or the infrastructure provided by Ghent University). What follows is a summary of all the different machines that are part of our backend infrastructure.
