@@ -193,7 +193,7 @@ Port = 4840
 bind-address = xxx.xxx.xxx.xxx # actual server's IP address
 ```
 
-**4. Automatically run halog-collector once a day**
+**4. Automatically run [halog-collector](https://github.com/unipept/unipept-utilities/tree/main/scripts/halog-collector) once a day**
 
 We are going to produce statistics for our load balancer once a day and therefor need to run the `halog-collector` script at a fixed point in time every day. We will be setting up a new systemd service and timer for this purpose.
 
@@ -238,7 +238,7 @@ WantedBy=timers.target
 ```
 * Restart the service: `sudo systemctl daemon-reload && sudo systemctl enable --now halog-collector.timer`
 
-**5. Register halog-live as a service and automatically run every 10s**
+**5. Register [halog-live](https://github.com/unipept/unipept-utilities/tree/main/scripts/halog-live) as a service and automatically run every 10s**
 
 The `halog-live` script is designed to process data from HAProxy every 10 seconds and send these "live" metrics to Graphite.
 This allows us to monitor the different server nodes status from the Grafana dashboard (i.e. how many requests are currently being processed, what is the current response time, ...).
