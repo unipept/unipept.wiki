@@ -223,7 +223,7 @@ RequiresMountsFor=/var/log
 Type=oneshot
 ExecStart=/usr/local/bin/halog-collector.sh
 ```
-* Now, create a systemd timer that will accompany the service that we've just construced. Create new file (`sudo nano -c /lib/systemd/system/halog-collector.timer`) and add the following contents:
+* Now, create a systemd timer that will accompany the service that we've just constructed. Create new file (`sudo nano -c /lib/systemd/system/halog-collector.timer`) and add the following contents:
 ```
 [Unit]
 Description=Daily summary of load balancing endpoints
@@ -236,3 +236,49 @@ Persistent=true
 [Install]
 WantedBy=timers.target
 ```
+* Restart the service: `sudo systemctl daemon-reload && sudo systemctl enable --now halog-collector.timer`
+
+**5. Register halog-live as a service and automatically run every 10s**
+
+The `halog-live` script is designed to process data from HAProxy every 10 seconds and send these "live" metrics to Graphite.
+This allows us to monitor the different server nodes status from the Grafana dashboard (i.e. how many requests are currently being processed, what is the current response time, ...).
+
+* Create a new script that will automatically call `halog-live` with the correct parameters: `sudo nano -c /usr/local/bin/halog-live.sh` and paste the following contents in there (make sure to double check the GRAPHITE_PORT):
+
+```bash
+#!/usr/bin/env bash
+
+GRAPHITE_PORT="4840"
+
+# Read HAProxy log file and send data to graphite
+node /usr/local/bin/unipept-utilities/scripts/halog-live/halog-live.js --haproxy-log "/var/log/haproxy.log" --graphite-port "$GRAPHITE_PORT"
+```
+
+* Make the new script executable: `chmod u+x /usr/local/bin/halog-live.sh`.
+* Create a new systemd service: `sudo nano -c /lib/systemd/system/halog-live.service` and add the following contents to this file:
+```
+[Unit]
+Description=Sends live statistics about server nodes to Graphite
+# This service should only be started once logrotate is finished
+RequiresMountsFor=/var/log
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/halog-live.sh
+```
+* Now, create a systemd timer that will accompany the service that we've just constructed. Create new file (`sudo nano -c /lib/systemd/system/halog-live.timer`) and add the following contents:
+```
+[Unit]
+Description=Live stats about the server node endpoints
+
+[Timer]
+OnBootSec=10
+OnUnitActiveSec=10
+AccuracySec=1s
+Unit=halog-live.service
+
+[Install]
+WantedBy=timers.target
+```
+
+* Restart the service: `sudo systemctl daemon-reload && sudo systemctl enable --now halog-live.timer`
