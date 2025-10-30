@@ -38,6 +38,12 @@ This section provides an overview of all the different server configurations tha
 * [Configuration of the Unipept API Load Balancer](unipept-api-load-balancer-configuration)
 * [Configuration of the Unipept API Servers](unipept-api-server-configuration)
 
+# Unipept implementation
+Some Unipept data structures have been heavily customized and adapted for our use case.
+Since these implementations are typically non-trivial, we present some guides here that explain how these are structured.
+
+* [PeptideData: A low-level, ArrayBuffer-based implementation of the pept2data JSON object](unipept-implementation-peptidedata)
+
 # Database
 * [Case Study - Important Statistics](important-statistics)
 
