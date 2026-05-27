@@ -131,9 +131,8 @@ backend all_handlers
         # List of the different backend servers that are available for handling Unipept API-requests.
         server patty patty.ugent.be:80 check fall 100 maxconn 100
         server selma selma.ugent.be:80 check fall 100 maxconn 100
-	server rick rick.ugent.be:80 check inter 10s fall 10 backup maxconn 100
-	#server sherlock sherlock.ugent.be:80 check maxconn 100
-
+        server rick rick.ugent.be:80 check inter 10s fall 10 backup maxconn 100
+	
 backend blocked
 	mode http
 	http-request deny deny_status 403
