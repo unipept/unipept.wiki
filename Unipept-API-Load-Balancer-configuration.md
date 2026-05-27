@@ -139,7 +139,14 @@ backend blocked
 ```
 
 # Logging and monitoring server status
+
 In order to check the amount of requests that are being made to the Unipept API, which endpoints are the most popular and how many server resources are being consumed, we have set up a system that automatically analyses and summarizes HAProxy logs and keeps this summary in a local MySQL database that can be accessed by Grafana.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/unipept/unipept/refs/heads/develop/wiki-resources/api_stats_architecture_overview.png" width="750" alt="Schematic overview of the API logging infrastructure">
+</p>
+
+**Figure:** Schematic overview of the API logging infrastructure and interactions between the different components.
 
 **1. Install and configure logrotate**
 
