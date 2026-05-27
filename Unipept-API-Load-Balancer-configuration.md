@@ -5,10 +5,10 @@ The configuration file for HAProxy can be found in `/etc/haproxy/haproxy.cfg` an
 
 ```HAProxy
 global
-	log /dev/log	local0
+	log /dev/log	local0 info
 	log /dev/log	local1 notice
 	chroot /var/lib/haproxy
-	stats socket /run/haproxy/admin.sock mode 660 level admin
+	stats socket /run/haproxy/haproxy.sock mode 600 level admin
 	stats timeout 30s
 	user haproxy
 	group haproxy
@@ -37,6 +37,7 @@ defaults
         # This setting measures inactivity during a period that we expect the backend server to be
         # speaking.
         timeout server  1800s
+
 	errorfile 400 /etc/haproxy/errors/400.http
 	errorfile 403 /etc/haproxy/errors/403.http
 	errorfile 408 /etc/haproxy/errors/408.http
@@ -45,16 +46,20 @@ defaults
 	errorfile 503 /etc/haproxy/errors/503.http
 	errorfile 504 /etc/haproxy/errors/504.http
 
+mailers my_mailers
+	mailer smtp1 127.0.0.1:25
+
 frontend stats
 	mode http
 	bind *:8084
 	stats enable
 	stats uri /stats
-	stats refresh 10s
-	stats admin if LOCALHOST
+	#stats refresh 10s
+	stats admin if TRUE
 
 frontend handlers
 	mode http
+        http-response set-header Strict-Transport-Security "max-age=31536000; includeSubDomains"
         # Allow HAProxy to load balance normal HTTP-requests
 	bind *:80
         # Allow HAProxy to load balance secure HTTPS-requests
@@ -67,6 +72,9 @@ frontend handlers
 	stick-table type ipv6 size 100k expire 120s store http_req_rate(60s)
         # Sticky counter in which the sticky table requests are stored
 	http-request track-sc0 src
+
+        # Default http log format with extra user agent
+        capture request header User-Agent len 128
 
 	# Allow HAProxy to scan the body of requests
 	option http-buffer-request
@@ -85,34 +93,20 @@ frontend handlers
 	acl is_pept2data path_beg /mpa/pept2data
 	acl is_peptinfo path_beg /api/v2/peptinfo
 	acl is_protinfo path_beg /api/v2/protinfo
+	acl is_taxa path_beg /private_api/taxa
 	acl is_missed_cleavage req.body -m reg \"missed\":[^,]*true
 
-        use_backend ssd_handlers if is_pept2data is_missed_cleavage
-	use_backend ssd_handlers if is_peptinfo || is_protinfo
+	# Define ACLs for your valid API endpoints
+        acl valid_path path /
+        acl valid_path path_beg -f /etc/haproxy/allowed_paths.list
 
-	default_backend all_handlers
+	use_backend all_handlers if valid_path
+
+	# Everything else gets a 403
+	default_backend blocked
 
 backend letsencrypt
 	server letsencrypt 127.0.0.1:8888
-
-backend ssd_handlers
-        # GZIP responses from the backend servers before sending them to clients.
-        filter compression
-        compression algo gzip
-        # Always send new requests to the backend handler that is currently handling the least amount
-        # of connections.
-        balance leastconn
-        mode http
-        # Check if a backend server is still healthy by periodically contacting a specific endpoint.
-        option httpchk
-        # The metadata endpoint does use the database and is very lightweight, making it an ideal
-        # candidate to use for the HTTP check method. This way we check if both apache and mysql
-        # are still functioning on the handler.
-        http-check send meth GET uri /private_api/metadata.json
-
-        # List of the different backend servers that are available for handling Unipept API-requests.
-	server patty patty.ugent.be:80 check maxconn 100
-	server selma selma.ugent.be:80 check maxconn 100
 
 backend all_handlers
         # GZIP responses from the backend servers before sending them to clients.
@@ -129,11 +123,20 @@ backend all_handlers
         # are still functioning on the handler.
         http-check send meth GET uri /private_api/metadata.json
 
+	email-alert mailers my_mailers
+	email-alert from haproxy@unipeptapi.ugent.be
+	email-alert to unipept@ugent.be
+	email-alert level notice
+
         # List of the different backend servers that are available for handling Unipept API-requests.
-        server patty patty.ugent.be:80 check maxconn 100
-        server selma selma.ugent.be:80 check maxconn 100
-	server rick rick.ugent.be:80 check maxconn 100
-	server sherlock sherlock.ugent.be:80 check maxconn 100
+        server patty patty.ugent.be:80 check fall 100 maxconn 100
+        server selma selma.ugent.be:80 check fall 100 maxconn 100
+	server rick rick.ugent.be:80 check inter 10s fall 10 backup maxconn 100
+	#server sherlock sherlock.ugent.be:80 check maxconn 100
+
+backend blocked
+	mode http
+	http-request deny deny_status 403
 ```
 
 # Logging and monitoring server status
