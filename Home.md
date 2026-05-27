@@ -50,6 +50,12 @@ Since these implementations are typically non-trivial, we present some guides he
 # Infrastructure
 A lot of different machines are required in order to power the Unipept platform and all things that are associated with it. We have a few physical machines and a few virtual machines (either powered by these physical machines, or the infrastructure provided by Ghent University). What follows is a summary of all the different machines that are part of our backend infrastructure.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/unipept/unipept/refs/heads/develop/wiki-resources/general_server_architecture_overview.png" width="750" alt="General overview of the Unipept server architecture">
+</p>
+
+**Figure:** General overview of the Unipept server architecture.
+
 ## Matt
 * **Hostname:** matt.ugent.be
 * **Type:** Physical machine
